@@ -1,11 +1,32 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "lwmvr/moonbit-fixedincome/src/pricing"
 
+import {
+  "lwmvr/moonbit-fixedincome/src/cashflow",
+  "lwmvr/moonbit-fixedincome/src/curve",
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
 // Values
+pub fn present_value(Array[@cashflow.CashFlow], @curve.DiscountCurve) -> Result[PresentValueResult, @types.DomainError]
+
+pub fn yield_to_maturity(Array[@cashflow.CashFlow], Double, @types.Date, Double, Double) -> Result[YieldResult, @types.DomainError]
 
 // Errors
 
 // Types and methods
+pub(all) struct PresentValueResult {
+  value : Double
+  cash_flow_count : Int
+} derive(@debug.Debug)
+
+pub(all) struct YieldResult {
+  yield_rate : Double
+  iterations : Int
+  residual : Double
+  converged : Bool
+} derive(@debug.Debug)
 
 // Type aliases
 
