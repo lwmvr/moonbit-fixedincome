@@ -6,6 +6,7 @@ import {
 }
 
 // Values
+pub fn invalid_schedule_error() -> DomainError
 
 // Errors
 
@@ -15,11 +16,14 @@ pub struct Date {
   month : Int
   day : Int
 } derive(Eq, @debug.Debug)
+pub fn Date::add_days(Self, Int) -> Self
+pub fn Date::add_months(Self, Int) -> Self
 pub fn Date::day(Self) -> Int
 pub fn Date::days_until(Self, Self) -> Int
 pub fn Date::is_leap_year(Self) -> Bool
 pub fn Date::month(Self) -> Int
 pub fn Date::new(Int, Int, Int) -> Result[Self, DomainError]
+pub fn Date::weekday(Self) -> Int
 pub fn Date::year(Self) -> Int
 pub impl Compare for Date
 
@@ -28,6 +32,7 @@ pub enum DomainError {
   InvalidMoney
   CurrencyMismatch
   NonFiniteRate
+  InvalidSchedule
 } derive(Eq, @debug.Debug)
 
 pub struct Money {

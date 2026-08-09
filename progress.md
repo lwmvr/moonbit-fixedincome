@@ -12,3 +12,4 @@
 - 按执行计划确认当前目录为普通仓库；因其就是用户指定的项目工作区，决定原地实现，不创建嵌套 worktree。
 - 完成 Task 1 脚手架；当前 MoonBit 工具链验证通过 `moon check --deny-warn`、`moon test --deny-warn`（0 个测试）和 `moon fmt --check`，`moon info` 可执行；严格 fmt/info 参数差异已记录。
 - 完成 Task 2：先观察到缺少 `Date`/`Money`/`Rate` 实现的预期红灯，再实现日期、金额、利率、容差和结构化领域错误；`moon test src/types --deny-warn` 为 5/5，`moon check --deny-warn` 和 `moon info` 通过。
+- 完成 Task 3：先观察到日历测试缺少实现的红灯，并修复 weekday 偏移和节假日跨周末调整问题；`moon test --deny-warn` 为 8/8，`moon check --deny-warn` 和 `moon info` 通过。

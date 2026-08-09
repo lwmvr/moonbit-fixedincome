@@ -1,11 +1,58 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "lwmvr/moonbit-fixedincome/src/calendar"
 
+import {
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
 // Values
+pub fn generate_schedule(@types.Date, @types.Date, Frequency, DayCount, HolidayCalendar, BusinessDayConvention) -> Result[Array[SchedulePeriod], @types.DomainError]
+
+pub fn year_fraction(@types.Date, @types.Date, DayCount) -> Double
 
 // Errors
 
 // Types and methods
+pub(all) enum BusinessDayConvention {
+  Following
+  ModifiedFollowing
+  Preceding
+  ModifiedPreceding
+  Unadjusted
+} derive(Eq, @debug.Debug)
+
+pub(all) enum DayCount {
+  Actual360
+  Actual365Fixed
+  ActualActual
+  Thirty360US
+  ThirtyE360
+} derive(Eq, @debug.Debug)
+
+pub(all) enum Frequency {
+  Annual
+  SemiAnnual
+  Quarterly
+  Monthly
+  Custom(Int)
+} derive(Eq, @debug.Debug)
+
+pub struct HolidayCalendar {
+  holidays : Array[@types.Date]
+} derive(@debug.Debug)
+pub fn HolidayCalendar::adjust(Self, @types.Date, BusinessDayConvention) -> Result[@types.Date, @types.DomainError]
+pub fn HolidayCalendar::empty() -> Self
+pub fn HolidayCalendar::is_business_day(Self, @types.Date) -> Bool
+pub fn HolidayCalendar::is_holiday(Self, @types.Date) -> Bool
+pub fn HolidayCalendar::new(Array[@types.Date]) -> Self
+
+pub struct SchedulePeriod {
+  start : @types.Date
+  end : @types.Date
+  payment_date : @types.Date
+  year_fraction : Double
+} derive(@debug.Debug)
 
 // Type aliases
 
