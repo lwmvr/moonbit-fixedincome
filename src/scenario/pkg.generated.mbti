@@ -1,11 +1,25 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "lwmvr/moonbit-fixedincome/src/scenario"
 
+import {
+  "lwmvr/moonbit-fixedincome/src/cashflow",
+  "lwmvr/moonbit-fixedincome/src/curve",
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
 // Values
+pub fn stress_flat_curve(Array[@cashflow.CashFlow], @curve.FlatCurve, Double) -> Result[StressResult, @types.DomainError]
 
 // Errors
 
 // Types and methods
+pub(all) struct StressResult {
+  base_value : Double
+  shocked_value : Double
+  absolute_change : Double
+  relative_change : Double
+} derive(@debug.Debug)
 
 // Type aliases
 
