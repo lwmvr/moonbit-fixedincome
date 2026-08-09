@@ -15,7 +15,7 @@
 | 可追溯提交历史 | 已满足 | 每个阶段独立提交，最终提交数需大于 10 |
 | 单一真实贡献者 | 待最终核验 | 发布前检查所有提交作者与 GitHub/GitLink 账号一致，且无 `Co-authored-by` |
 | GitHub 与 GitLink 公开仓库 | 待发布 | 使用已授权 GitHub CLI 和账号 `lwmvr` 发布 GitLink |
-| MoonCakes | 待发布 | 发布前确认可用 token；不把凭据写入仓库或 workflow |
+| MoonCakes | 待外部通道/token | `moon publish --dry-run` 打包、解包和检查通过；发布端点返回 channel closed，已保留手动发布 workflow，不写入凭据 |
 | 有效 MoonBit 源码规模 | 待最终统计 | 只统计仓库中的 `.mbt` 文件，排除 `_build` 生成物；扩展层已包含浮动利率、可赎回、现金流树、敏感度和组合聚合 |
 
 ## 发布前命令

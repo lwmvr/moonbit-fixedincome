@@ -20,4 +20,6 @@
 - 完成交付层：可运行 CLI、Apache-2.0、NOTICE、CHANGELOG、公式与来源说明、OSC 2026 自检清单。
 - 完成扩展层：浮动利率票据、可赎回行权元数据、概率现金流树、平行曲线敏感度、组合估值、现金流聚合、简单利率曲线引导和压力矩阵。
 - CI 使用 MoonBit 社区模板的跨平台结构，检查 wasm、wasm-gc、JavaScript 和 native 目标；本地 `moon check --target all --deny-warn`、`moon test --target all --deny-warn` 均通过。
-- 当前本地提交数为 12；因 gh 活动账号核验为 `lwmvr`，已在未推送的本地历史中统一提交作者为 `lwmvr <lwmvr@users.noreply.github.com>`，无 `Co-authored-by`。
+- 当前本地提交数为 17；因 gh 活动账号核验为 `lwmvr`，已在未推送的本地历史中统一提交作者为 `lwmvr <lwmvr@users.noreply.github.com>`，无 `Co-authored-by`。
+- 已使用活动 gh 账号 `lwmvr` 创建并推送 GitHub `main`，GitHub Actions 三平台全绿；已使用 GitLink 账号 `lwmvr` 创建并推送 `master`，远程统计为 17 个提交、唯一作者 100%。
+- `moon publish --dry-run` 的本地打包、解包和 `moon check` 均通过；向 `https://mooncakes.io/api/v0/publish` 发起检查时环境通道关闭，因此未把未完成的 MoonCakes 发布标记为成功。
