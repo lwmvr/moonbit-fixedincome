@@ -27,7 +27,7 @@ pub fn Date::weekday(Self) -> Int
 pub fn Date::year(Self) -> Int
 pub impl Compare for Date
 
-pub enum DomainError {
+pub(all) enum DomainError {
   InvalidDate
   InvalidMoney
   CurrencyMismatch

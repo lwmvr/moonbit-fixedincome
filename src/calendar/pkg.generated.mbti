@@ -47,12 +47,13 @@ pub fn HolidayCalendar::is_business_day(Self, @types.Date) -> Bool
 pub fn HolidayCalendar::is_holiday(Self, @types.Date) -> Bool
 pub fn HolidayCalendar::new(Array[@types.Date]) -> Self
 
-pub struct SchedulePeriod {
+pub(all) struct SchedulePeriod {
   start : @types.Date
   end : @types.Date
   payment_date : @types.Date
   year_fraction : Double
 } derive(@debug.Debug)
+pub fn SchedulePeriod::new(@types.Date, @types.Date, @types.Date, Double) -> Self
 
 // Type aliases
 

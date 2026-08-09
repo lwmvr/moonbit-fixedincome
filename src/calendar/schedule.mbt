@@ -8,12 +8,22 @@ pub(all) enum Frequency {
 } derive(Eq, @debug.Debug)
 
 ///|
-pub struct SchedulePeriod {
+pub(all) struct SchedulePeriod {
   start : @types.Date
   end : @types.Date
   payment_date : @types.Date
   year_fraction : Double
 } derive(@debug.Debug)
+
+///|
+pub fn SchedulePeriod::new(
+  start : @types.Date,
+  end : @types.Date,
+  payment_date : @types.Date,
+  year_fraction : Double,
+) -> SchedulePeriod {
+  { start, end, payment_date, year_fraction }
+}
 
 ///|
 pub fn generate_schedule(

@@ -1,5 +1,5 @@
 ///|
-pub enum DomainError {
+pub(all) enum DomainError {
   InvalidDate
   InvalidMoney
   CurrencyMismatch
