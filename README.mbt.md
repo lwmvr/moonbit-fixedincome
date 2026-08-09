@@ -1,8 +1,26 @@
 # MoonBit 固定收益现金流定价库
 
-`moonbit-fixedincome` is an original MoonBit library for deterministic fixed-income cash-flow generation and pricing.
+`moonbit-fixedincome` is an original MoonBit library for deterministic fixed-income cash-flow generation and pricing. It is designed for bonds, notes, and loans that need auditable schedules, discounting, and risk metrics without a market-data service.
 
-The implementation is being developed in layers. The first public release will cover dates, calendars, cash flows, fixed-rate instruments, discount curves, pricing analytics, loans, and stress scenarios.
+## Scope
+
+- Gregorian dates, holidays, business-day adjustment, and five day-count conventions.
+- Fixed coupon cash flows, accrued interest, zero-coupon notes, and maturity principal.
+- Equal-principal and equal-payment loan schedules with explicit prepayment events.
+- Flat and piecewise discount curves, present value, simple-yield solving, clean/dirty price, duration, convexity, and flat-curve stress tests.
+- Extension boundaries for floating-rate instruments, callable instruments, and cash-flow trees.
+
+The library intentionally does not connect to live prices, provide investment advice, or claim production trading-system compliance.
+
+## Quick start
+
+Run the deterministic example:
+
+```bash
+moon run cmd/fixedincome
+```
+
+The public API keeps cash-flow generation separate from discounting, so an application can replace `DiscountCurve` without changing bond or loan definitions.
 
 ## Development
 
@@ -12,3 +30,9 @@ moon test --deny-warn
 moon fmt --deny-warn
 moon info --deny-warn
 ```
+
+The current MoonBit 0.10.4 CLI does not accept `--deny-warn` on `moon fmt` or `moon info`; the repository uses `moon fmt --check` and `moon info` followed by generated-interface diff checks. `moon check --deny-warn` and `moon test --deny-warn` are enforced.
+
+## Provenance and license
+
+The implementation is original MoonBit code. Formula notes and market-convention references are listed in [`docs/formula-notes.md`](docs/formula-notes.md). No third-party implementation source is copied into this repository. The project is released under Apache-2.0; see [`LICENSE`](LICENSE).

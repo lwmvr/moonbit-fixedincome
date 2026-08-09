@@ -1,0 +1,7 @@
+MoonBit 固定收益现金流定价库
+
+Copyright 2026 the moonbit-fixedincome author.
+
+This repository contains original MoonBit implementation code. Formula and
+market-convention references are listed in docs/formula-notes.md. No third-
+party implementation source is included.

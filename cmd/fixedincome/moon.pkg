@@ -1,1 +1,9 @@
 pkgtype(kind: "executable")
+
+import {
+  "lwmvr/moonbit-fixedincome/src/calendar",
+  "lwmvr/moonbit-fixedincome/src/curve",
+  "lwmvr/moonbit-fixedincome/src/instrument",
+  "lwmvr/moonbit-fixedincome/src/pricing",
+  "lwmvr/moonbit-fixedincome/src/types",
+}
