@@ -1,11 +1,52 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "lwmvr/moonbit-fixedincome/src/instrument"
 
+import {
+  "lwmvr/moonbit-fixedincome/src/calendar",
+  "lwmvr/moonbit-fixedincome/src/cashflow",
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
 // Values
 
 // Errors
 
 // Types and methods
+pub(all) struct AmortizingLoan {
+  start : @types.Date
+  maturity : @types.Date
+  principal : Double
+  annual_rate : Double
+  frequency : @calendar.Frequency
+  day_count : @calendar.DayCount
+  calendar : @calendar.HolidayCalendar
+  convention : @calendar.BusinessDayConvention
+} derive(@debug.Debug)
+pub fn AmortizingLoan::equal_payment_payments(Self, Array[@cashflow.Prepayment]) -> Result[Array[@cashflow.LoanPayment], @types.DomainError]
+pub fn AmortizingLoan::equal_principal_payments(Self, Array[@cashflow.Prepayment]) -> Result[Array[@cashflow.LoanPayment], @types.DomainError]
+pub fn AmortizingLoan::new(@types.Date, @types.Date, Double, Double, @calendar.Frequency, @calendar.DayCount, @calendar.HolidayCalendar, @calendar.BusinessDayConvention) -> Result[Self, @types.DomainError]
+
+pub(all) struct FixedRateBond {
+  start : @types.Date
+  maturity : @types.Date
+  notional : Double
+  coupon : Double
+  frequency : @calendar.Frequency
+  day_count : @calendar.DayCount
+  calendar : @calendar.HolidayCalendar
+  convention : @calendar.BusinessDayConvention
+} derive(@debug.Debug)
+pub fn FixedRateBond::cash_flows(Self) -> Result[Array[@cashflow.CashFlow], @types.DomainError]
+pub fn FixedRateBond::new(@types.Date, @types.Date, Double, Double, @calendar.Frequency, @calendar.DayCount, @calendar.HolidayCalendar, @calendar.BusinessDayConvention) -> Result[Self, @types.DomainError]
+
+pub(all) struct ZeroCouponNote {
+  start : @types.Date
+  maturity : @types.Date
+  notional : Double
+} derive(@debug.Debug)
+pub fn ZeroCouponNote::cash_flows(Self) -> Result[Array[@cashflow.CashFlow], @types.DomainError]
+pub fn ZeroCouponNote::new(@types.Date, @types.Date, Double) -> Result[Self, @types.DomainError]
 
 // Type aliases
 

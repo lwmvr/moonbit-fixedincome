@@ -1,1 +1,10 @@
-// Fixed-income instrument package.
+import {
+  "lwmvr/moonbit-fixedincome/src/calendar",
+  "lwmvr/moonbit-fixedincome/src/cashflow",
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

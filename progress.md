@@ -14,3 +14,4 @@
 - 完成 Task 2：先观察到缺少 `Date`/`Money`/`Rate` 实现的预期红灯，再实现日期、金额、利率、容差和结构化领域错误；`moon test src/types --deny-warn` 为 5/5，`moon check --deny-warn` 和 `moon info` 通过。
 - 完成 Task 3：先观察到日历测试缺少实现的红灯，并修复 weekday 偏移和节假日跨周末调整问题；`moon test --deny-warn` 为 8/8，`moon check --deny-warn` 和 `moon info` 通过。
 - 完成 Task 4：现金流测试经过预期红灯后实现固定票息、等额本金、等额本息、提前偿还和应计利息；`moon test --deny-warn` 为 12/12，`moon check --deny-warn` 和 `moon info` 通过。
+- 完成 Task 5：先观察到债券、票据和贷款类型缺失的红灯，再实现固定利率债券、零息票据和摊还贷款包装；`moon test --deny-warn` 为 15/15，`moon check --deny-warn` 和 `moon info` 通过。
