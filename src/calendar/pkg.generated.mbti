@@ -58,4 +58,3 @@ pub fn SchedulePeriod::new(@types.Date, @types.Date, @types.Date, Double) -> Sel
 // Type aliases
 
 // Traits
-

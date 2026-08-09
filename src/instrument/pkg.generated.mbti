@@ -91,4 +91,3 @@ pub fn ZeroCouponNote::new(@types.Date, @types.Date, Double) -> Result[Self, @ty
 // Type aliases
 
 // Traits
-

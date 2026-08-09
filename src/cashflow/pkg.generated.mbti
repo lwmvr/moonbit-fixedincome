@@ -66,4 +66,3 @@ pub fn Prepayment::new(@types.Date, Double) -> Self
 // Type aliases
 
 // Traits
-

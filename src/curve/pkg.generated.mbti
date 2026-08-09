@@ -48,4 +48,3 @@ pub(all) struct SimpleRateQuote {
 // Type aliases
 
 // Traits
-

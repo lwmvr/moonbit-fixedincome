@@ -57,4 +57,3 @@ pub fn Tolerance::new(Double) -> Self
 // Type aliases
 
 // Traits
-

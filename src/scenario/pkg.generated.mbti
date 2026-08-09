@@ -39,4 +39,3 @@ pub(all) struct StressResult {
 // Type aliases
 
 // Traits
-

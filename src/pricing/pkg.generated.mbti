@@ -50,4 +50,3 @@ pub(all) struct YieldResult {
 // Type aliases
 
 // Traits
-
