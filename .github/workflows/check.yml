@@ -52,5 +52,5 @@ jobs:
         shell: bash
         run: |
           moon info
-          find . -name 'pkg.generated.mbti' -type f -print0 | xargs -0 -r sed -i '${/^$/d;}'
+          pwsh -NoProfile -File .github/normalize-generated.ps1
           git diff --exit-code
