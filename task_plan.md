@@ -8,8 +8,8 @@
 
 - [x] 阶段 1：完成赛事官网、MoonCakes、参考 CI 和空仓库勘察
 - [x] 阶段 2：完成总体架构与数据模型设计确认
-- [ ] 阶段 3：写入并自审设计文档、实施计划
-- [ ] 阶段 4：建立 MoonBit 模块、核心类型、日期日历和日计数
+- [x] 阶段 3：写入并自审设计文档、实施计划
+- [ ] 阶段 4：建立 MoonBit 模块、核心类型、日期日历和日计数（进行中）
 - [ ] 阶段 5：实现现金流、债券、票据、贷款与提前偿还
 - [ ] 阶段 6：实现贴现曲线、定价、收益率、久期、凸性和压力测试
 - [ ] 阶段 7：补齐 CLI 示例、README、许可证、来源说明、变更记录与仓库自检
@@ -36,6 +36,9 @@
 | Firecrawl CLI 未安装 | 1 | 改用浏览器与官方网页读取，未伪造抓取结果 |
 | 参考 GitHub URL 重定向到 `PaiGack/moonbit_sshclient` | 1 | 记录实际可读的工作流内容，并按用户给出的路径意图核对 CI |
 | `gh auth status` 读取配置被 Windows 沙箱拒绝 | 1 | 后续使用受控授权命令重试；不改写 GitHub 配置 |
+| `moon info --deny-warn` 不支持 | 1 | 使用 `moon info` 并检查生成接口 diff |
+| `moon fmt --deny-warn` 不支持 | 1 | 使用 `moon fmt --check`；格式化前用 `moon fmt` 规范化 |
+| `moon fmt --check --warn` 互斥 | 1 | 使用 `moon fmt --check`，不伪造组合参数 |
 
 ## 当前状态
 

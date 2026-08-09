@@ -34,6 +34,8 @@
 
 本地工具链实测为：`moon 0.1.20260713`、`moonc v0.10.4`、`moonrun 0.1.20260713`。用户要求参考 0.10.3 严格检查，但当前本机已是更新版本，实施时以本地实际命令验证并在 CI 中固定可复现的安装方式。
 
+工具链参数实测：`moon check --deny-warn` 和 `moon test --deny-warn` 可用；`moon info --deny-warn` 不可用，`moon info` 本身可用；`moon fmt --deny-warn` 不可用，`moon fmt --check` 可用但不能与 `--warn` 联用。仓库 CI 将使用 `moon fmt --check`、`moon info` 加生成文件 diff，以及支持的 `--deny-warn` 检查/测试命令，并记录这一差异。
+
 ## 设计决策
 
 - 采用原创分层领域内核，不直接移植 QuantLib 等第三方实现。
