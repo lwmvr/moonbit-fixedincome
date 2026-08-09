@@ -17,3 +17,7 @@
 - 完成 Task 5：先观察到债券、票据和贷款类型缺失的红灯，再实现固定利率债券、零息票据和摊还贷款包装；`moon test --deny-warn` 为 15/15，`moon check --deny-warn` 和 `moon info` 通过。
 - 完成 Task 6 的曲线与定价部分：先观察到曲线/现值/收益率 API 缺失的红灯，再实现平坦曲线、分段曲线、现值和区间收益率求根；当前 `moon test --deny-warn` 为 19/19，`moon check --deny-warn` 和 `moon info` 通过。
 - 完成 Task 7：风险指标和压力测试经过红灯后实现久期、修正久期、凸性、净价和固定曲线冲击；`moon test --deny-warn` 为 23/23，`moon check --deny-warn` 和 `moon info` 通过。
+- 完成交付层：可运行 CLI、Apache-2.0、NOTICE、CHANGELOG、公式与来源说明、OSC 2026 自检清单。
+- 完成扩展层：浮动利率票据、可赎回行权元数据、概率现金流树、平行曲线敏感度、组合估值、现金流聚合、简单利率曲线引导和压力矩阵。
+- CI 使用 MoonBit 社区模板的跨平台结构，检查 wasm、wasm-gc、JavaScript 和 native 目标；本地 `moon check --target all --deny-warn`、`moon test --target all --deny-warn` 均通过。
+- 当前本地提交数为 12；因 gh 活动账号核验为 `lwmvr`，已在未推送的本地历史中统一提交作者为 `lwmvr <lwmvr@users.noreply.github.com>`，无 `Co-authored-by`。

@@ -14,7 +14,13 @@ pub fn equal_payment_schedule(Array[@calendar.SchedulePeriod], Double, Double, A
 
 pub fn equal_principal_schedule(Array[@calendar.SchedulePeriod], Double, Double, Array[Prepayment]) -> Result[Array[LoanPayment], @types.DomainError]
 
+pub fn filter_kind(Array[CashFlow], CashFlowKind) -> Array[CashFlow]
+
 pub fn fixed_coupon_cash_flows(Array[@calendar.SchedulePeriod], Double, Double) -> Result[Array[CashFlow], @types.DomainError]
+
+pub fn scale_cash_flows(Array[CashFlow], Double) -> Result[Array[CashFlow], @types.DomainError]
+
+pub fn summarize(Array[CashFlow]) -> CashFlowSummary
 
 // Errors
 
@@ -33,6 +39,15 @@ pub(all) enum CashFlowKind {
   Prepayment
   Fee
 } derive(Eq, @debug.Debug)
+
+pub(all) struct CashFlowSummary {
+  total : Double
+  interest : Double
+  principal : Double
+  prepayment : Double
+  fee : Double
+  count : Int
+} derive(@debug.Debug)
 
 pub(all) struct LoanPayment {
   date : @types.Date

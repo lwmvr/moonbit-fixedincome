@@ -7,6 +7,11 @@ import {
 }
 
 // Values
+pub fn bootstrap_simple_rates(@types.Date, Array[SimpleRateQuote]) -> Result[PiecewiseCurve, @types.DomainError]
+
+pub fn is_non_increasing(Array[(@types.Date, Double)]) -> Bool
+
+pub fn simple_rate_discount_factor(@types.Date, @types.Date, Double) -> Result[Double, @types.DomainError]
 
 // Errors
 
@@ -34,6 +39,11 @@ pub(all) struct PiecewiseCurve {
 } derive(@debug.Debug)
 pub fn PiecewiseCurve::discount_factor(Self, @types.Date) -> Result[Double, @types.DomainError]
 pub fn PiecewiseCurve::new(@types.Date, Array[(@types.Date, Double)]) -> Result[Self, @types.DomainError]
+
+pub(all) struct SimpleRateQuote {
+  maturity : @types.Date
+  annual_rate : Double
+} derive(@debug.Debug)
 
 // Type aliases
 

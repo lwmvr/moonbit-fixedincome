@@ -13,6 +13,8 @@ pub fn portfolio_present_value(Array[PortfolioPosition], @curve.DiscountCurve) -
 
 pub fn stress_flat_curve(Array[@cashflow.CashFlow], @curve.FlatCurve, Double) -> Result[StressResult, @types.DomainError]
 
+pub fn stress_flat_curve_matrix(Array[@cashflow.CashFlow], @curve.FlatCurve, Array[Double]) -> Result[Array[StressResult], @types.DomainError]
+
 // Errors
 
 // Types and methods
