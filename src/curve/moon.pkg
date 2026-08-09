@@ -1,1 +1,8 @@
-// Discount-curve package.
+import {
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

@@ -1,11 +1,38 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "lwmvr/moonbit-fixedincome/src/curve"
 
+import {
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
 // Values
 
 // Errors
 
 // Types and methods
+pub(all) enum DiscountCurve {
+  Flat(FlatCurve)
+  Piecewise(PiecewiseCurve)
+} derive(@debug.Debug)
+pub fn DiscountCurve::discount_factor(Self, @types.Date) -> Result[Double, @types.DomainError]
+pub fn DiscountCurve::flat(FlatCurve) -> Self
+pub fn DiscountCurve::piecewise(PiecewiseCurve) -> Self
+pub fn DiscountCurve::reference_date(Self) -> @types.Date
+
+pub(all) struct FlatCurve {
+  reference_date : @types.Date
+  annual_rate : Double
+} derive(@debug.Debug)
+pub fn FlatCurve::discount_factor(Self, @types.Date) -> Result[Double, @types.DomainError]
+pub fn FlatCurve::new(@types.Date, Double) -> Result[Self, @types.DomainError]
+
+pub(all) struct PiecewiseCurve {
+  reference_date : @types.Date
+  nodes : Array[(@types.Date, Double)]
+} derive(@debug.Debug)
+pub fn PiecewiseCurve::discount_factor(Self, @types.Date) -> Result[Double, @types.DomainError]
+pub fn PiecewiseCurve::new(@types.Date, Array[(@types.Date, Double)]) -> Result[Self, @types.DomainError]
 
 // Type aliases
 
