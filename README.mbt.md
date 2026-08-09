@@ -8,7 +8,8 @@
 - Fixed coupon cash flows, accrued interest, zero-coupon notes, and maturity principal.
 - Equal-principal and equal-payment loan schedules with explicit prepayment events.
 - Flat and piecewise discount curves, present value, simple-yield solving, clean/dirty price, duration, convexity, and flat-curve stress tests.
-- Extension boundaries for floating-rate instruments, callable instruments, and cash-flow trees.
+- Floating-rate note projection, callable exercise metadata, probability-weighted cash-flow trees, parallel curve sensitivity, and portfolio aggregation.
+- Cross-platform CI for wasm, wasm-gc, JavaScript, and native targets, with a manual MoonCakes publishing workflow.
 
 The library intentionally does not connect to live prices, provide investment advice, or claim production trading-system compliance.
 
@@ -27,8 +28,9 @@ The public API keeps cash-flow generation separate from discounting, so an appli
 ```bash
 moon check --deny-warn
 moon test --deny-warn
-moon fmt --deny-warn
-moon info --deny-warn
+moon fmt --check
+moon info
+git diff --exit-code
 ```
 
 The current MoonBit 0.10.4 CLI does not accept `--deny-warn` on `moon fmt` or `moon info`; the repository uses `moon fmt --check` and `moon info` followed by generated-interface diff checks. `moon check --deny-warn` and `moon test --deny-warn` are enforced.

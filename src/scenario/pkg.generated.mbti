@@ -9,11 +9,24 @@ import {
 }
 
 // Values
+pub fn portfolio_present_value(Array[PortfolioPosition], @curve.DiscountCurve) -> Result[PortfolioValue, @types.DomainError]
+
 pub fn stress_flat_curve(Array[@cashflow.CashFlow], @curve.FlatCurve, Double) -> Result[StressResult, @types.DomainError]
 
 // Errors
 
 // Types and methods
+pub(all) struct PortfolioPosition {
+  label : String
+  quantity : Double
+  cash_flows : Array[@cashflow.CashFlow]
+} derive(@debug.Debug)
+
+pub(all) struct PortfolioValue {
+  value : Double
+  position_count : Int
+} derive(@debug.Debug)
+
 pub(all) struct StressResult {
   base_value : Double
   shocked_value : Double

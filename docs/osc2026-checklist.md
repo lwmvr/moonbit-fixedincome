@@ -10,13 +10,13 @@
 | README 与可运行示例 | 已满足 | 根目录 README 链接到 `README.mbt.md`，`moon run cmd/fixedincome` 提供端到端示例 |
 | 测试与构建 | 已满足 | `moon check --deny-warn`、`moon test --deny-warn` |
 | 格式化与信息生成 | 已满足 | `moon fmt --check`、`moon info` 后检查生成文件无差异 |
-| CI | 进行中 | 使用 MoonBit 社区 workflow 模板的跨平台检查和手动发布流程 |
+| CI | 已满足 | 使用 MoonBit 社区 workflow 模板的跨平台检查和手动发布流程 |
 | OSI 许可证与来源说明 | 已满足 | `LICENSE`、`NOTICE`、`docs/formula-notes.md` |
 | 可追溯提交历史 | 已满足 | 每个阶段独立提交，最终提交数需大于 10 |
 | 单一真实贡献者 | 待最终核验 | 发布前检查所有提交作者与 GitHub/GitLink 账号一致，且无 `Co-authored-by` |
 | GitHub 与 GitLink 公开仓库 | 待发布 | 使用已授权 GitHub CLI 和账号 `lwmvr` 发布 GitLink |
 | MoonCakes | 待发布 | 发布前确认可用 token；不把凭据写入仓库或 workflow |
-| 有效 MoonBit 源码规模 | 待最终统计 | 只统计仓库中的 `.mbt` 文件，排除 `_build` 生成物 |
+| 有效 MoonBit 源码规模 | 待最终统计 | 只统计仓库中的 `.mbt` 文件，排除 `_build` 生成物；扩展层已包含浮动利率、可赎回、现金流树、敏感度和组合聚合 |
 
 ## 发布前命令
 

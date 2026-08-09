@@ -11,6 +11,8 @@ import {
 // Values
 pub fn clean_price(Double, Double) -> Double
 
+pub fn parallel_rate_sensitivity(Array[@cashflow.CashFlow], @curve.DiscountCurve, Double) -> Result[CurveSensitivity, @types.DomainError]
+
 pub fn present_value(Array[@cashflow.CashFlow], @curve.DiscountCurve) -> Result[PresentValueResult, @types.DomainError]
 
 pub fn risk_metrics(Array[@cashflow.CashFlow], @types.Date, Double) -> Result[RiskMetrics, @types.DomainError]
@@ -20,6 +22,13 @@ pub fn yield_to_maturity(Array[@cashflow.CashFlow], Double, @types.Date, Double,
 // Errors
 
 // Types and methods
+pub(all) struct CurveSensitivity {
+  base_value : Double
+  shocked_value : Double
+  dv01 : Double
+  relative_change : Double
+} derive(@debug.Debug)
+
 pub(all) struct PresentValueResult {
   value : Double
   cash_flow_count : Int

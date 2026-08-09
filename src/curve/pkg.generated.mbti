@@ -17,6 +17,7 @@ pub(all) enum DiscountCurve {
 } derive(@debug.Debug)
 pub fn DiscountCurve::discount_factor(Self, @types.Date) -> Result[Double, @types.DomainError]
 pub fn DiscountCurve::flat(FlatCurve) -> Self
+pub fn DiscountCurve::parallel_shift(Self, Double) -> Result[Self, @types.DomainError]
 pub fn DiscountCurve::piecewise(PiecewiseCurve) -> Self
 pub fn DiscountCurve::reference_date(Self) -> @types.Date
 

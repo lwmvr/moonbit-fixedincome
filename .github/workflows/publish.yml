@@ -1,0 +1,43 @@
+name: Publish package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: Check toolchain and package
+        run: |
+          moon version --all
+          moon update
+          moon check --target all --deny-warn
+          moon test --target all --deny-warn
+          moon fmt --check
+          moon info
+          git diff --exit-code
+
+      - name: Publish to MoonCakes
+        env:
+          SECRET: ${{ secrets.MOONCAKES_MOONBIT_COMMUNITY_TOKEN }}
+        shell: bash
+        run: |
+          if [ -z "$SECRET" ]; then
+            echo "MOONCAKES_MOONBIT_COMMUNITY_TOKEN is not configured"
+            exit 1
+          fi
+          printf '%s' "$SECRET" > ~/.moon/credentials.json
+          trap 'rm -f ~/.moon/credentials.json' EXIT
+          moon publish

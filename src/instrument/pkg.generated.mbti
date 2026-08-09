@@ -27,6 +27,33 @@ pub fn AmortizingLoan::equal_payment_payments(Self, Array[@cashflow.Prepayment])
 pub fn AmortizingLoan::equal_principal_payments(Self, Array[@cashflow.Prepayment]) -> Result[Array[@cashflow.LoanPayment], @types.DomainError]
 pub fn AmortizingLoan::new(@types.Date, @types.Date, Double, Double, @calendar.Frequency, @calendar.DayCount, @calendar.HolidayCalendar, @calendar.BusinessDayConvention) -> Result[Self, @types.DomainError]
 
+pub(all) struct CallExercise {
+  date : @types.Date
+  price : Double
+} derive(@debug.Debug)
+
+pub(all) struct CallableBond {
+  underlying : FixedRateBond
+  exercises : Array[CallExercise]
+} derive(@debug.Debug)
+pub fn CallableBond::call_price(Self, @types.Date) -> Result[Double, @types.DomainError]
+pub fn CallableBond::first_call(Self) -> CallExercise?
+pub fn CallableBond::new(FixedRateBond, Array[CallExercise]) -> Result[Self, @types.DomainError]
+
+pub(all) struct CashFlowTree {
+  nodes : Array[CashFlowTreeNode]
+} derive(@debug.Debug)
+pub fn CashFlowTree::expected_amount(Self) -> Double
+pub fn CashFlowTree::materialize(Self) -> Result[Array[@cashflow.CashFlow], @types.DomainError]
+pub fn CashFlowTree::new(Array[CashFlowTreeNode]) -> Result[Self, @types.DomainError]
+
+pub(all) struct CashFlowTreeNode {
+  date : @types.Date
+  amount : Double
+  probability : Double
+  label : String
+} derive(@debug.Debug)
+
 pub(all) struct FixedRateBond {
   start : @types.Date
   maturity : @types.Date
@@ -39,6 +66,19 @@ pub(all) struct FixedRateBond {
 } derive(@debug.Debug)
 pub fn FixedRateBond::cash_flows(Self) -> Result[Array[@cashflow.CashFlow], @types.DomainError]
 pub fn FixedRateBond::new(@types.Date, @types.Date, Double, Double, @calendar.Frequency, @calendar.DayCount, @calendar.HolidayCalendar, @calendar.BusinessDayConvention) -> Result[Self, @types.DomainError]
+
+pub(all) struct FloatingRateNote {
+  start : @types.Date
+  maturity : @types.Date
+  notional : Double
+  spread : Double
+  frequency : @calendar.Frequency
+  day_count : @calendar.DayCount
+  calendar : @calendar.HolidayCalendar
+  convention : @calendar.BusinessDayConvention
+} derive(@debug.Debug)
+pub fn FloatingRateNote::cash_flows(Self, Double) -> Result[Array[@cashflow.CashFlow], @types.DomainError]
+pub fn FloatingRateNote::new(@types.Date, @types.Date, Double, Double, @calendar.Frequency, @calendar.DayCount, @calendar.HolidayCalendar, @calendar.BusinessDayConvention) -> Result[Self, @types.DomainError]
 
 pub(all) struct ZeroCouponNote {
   start : @types.Date
