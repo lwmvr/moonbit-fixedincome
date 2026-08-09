@@ -1,11 +1,53 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "lwmvr/moonbit-fixedincome/src/types"
 
+import {
+  "moonbitlang/core/debug",
+}
+
 // Values
 
 // Errors
 
 // Types and methods
+pub struct Date {
+  year : Int
+  month : Int
+  day : Int
+} derive(Eq, @debug.Debug)
+pub fn Date::day(Self) -> Int
+pub fn Date::days_until(Self, Self) -> Int
+pub fn Date::is_leap_year(Self) -> Bool
+pub fn Date::month(Self) -> Int
+pub fn Date::new(Int, Int, Int) -> Result[Self, DomainError]
+pub fn Date::year(Self) -> Int
+pub impl Compare for Date
+
+pub enum DomainError {
+  InvalidDate
+  InvalidMoney
+  CurrencyMismatch
+  NonFiniteRate
+} derive(Eq, @debug.Debug)
+
+pub struct Money {
+  currency : String
+  minor_units : Int64
+  scale : Int
+} derive(Eq, @debug.Debug)
+pub fn Money::checked_add(Self, Self) -> Result[Self, DomainError]
+pub fn Money::currency(Self) -> String
+pub fn Money::minor_units(Self) -> Int64
+pub fn Money::new(String, Int64, Int) -> Result[Self, DomainError]
+pub fn Money::scale(Self) -> Int
+
+pub struct Rate(Double) derive(Eq, @debug.Debug)
+pub fn Rate::new(Double) -> Result[Self, DomainError]
+pub fn Rate::value(Self) -> Double
+
+pub struct Tolerance(Double) derive(Eq, @debug.Debug)
+pub fn Tolerance::is_close(Self, Double, Double) -> Bool
+pub fn Tolerance::new(Double) -> Self
 
 // Type aliases
 

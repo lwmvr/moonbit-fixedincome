@@ -1,1 +1,7 @@
-// Domain primitives package.
+import {
+  "moonbitlang/core/debug",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"
