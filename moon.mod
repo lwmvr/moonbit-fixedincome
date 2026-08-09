@@ -4,7 +4,7 @@ version = "0.1.0"
 
 readme = "README.mbt.md"
 
-repository = "https://github.com/Hjyyutr/moonbit-fixedincome"
+repository = "https://github.com/lwmvr/moonbit-fixedincome"
 
 license = "Apache-2.0"
 
