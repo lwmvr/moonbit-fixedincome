@@ -29,3 +29,5 @@
 - 重新核对当前仓库与验收目标：当前实现仍约 2k 级别，不能把申报书中的历史数字或生成文件当作本轮源码规模证据。
 - 确认本轮不修改 `docs/osc2026-application.md`，不处理 GitLink；目标范围转为 GitHub 主仓库、MoonCakes 发布和工程质量补齐。
 - 发现 README.md 仅为入口短文，需整理为成熟开源项目首页，并清除任何不适合作为公开项目文档的内部验收措辞。
+- 完成验收增强实施计划并提交；新增 `scripts/count-moonbit-lines.ps1`，基线为 1770 行有效 `.mbt`（实现 1346、测试 424）。
+- 基线 `moon version --all` 为 `0.1.20260814 / moonc 0.10.8`；全目标 check/test 均返回 0，native runtime 输出 `rand_s` 隐式声明警告，已记录为环境观察项。

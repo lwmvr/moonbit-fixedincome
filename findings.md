@@ -50,3 +50,5 @@
 - 仓库当前实现按 `types`、`calendar`、`cashflow`、`instrument`、`curve`、`pricing`、`scenario` 分层，已有 CI、许可证和历史提交，但 README 入口过于简略，公开的项目说明主要位于 `README.mbt.md`。
 - 现有源码规模明显低于本次要求的 8000 行有效 MoonBit 源码；后续规模统计必须以可编译的 `.mbt` 实现与测试为准，排除 `_build`、生成接口和申报书，不用注释或重复代码充数。
 - 本轮优先扩展真实领域能力：报价与复利约定、远期/浮息现金流、摊还与预付、关键期限风险、组合归因、现金流树、校验与序列化边界；每个能力以测试先行并保留可运行示例或基准。
+- 2026-08-22 基线统计脚本实测：1770 行有效 `.mbt`，其中实现 1346 行、测试 424 行；统计脚本为 `scripts/count-moonbit-lines.ps1`，只扫描 `src` 与 `cmd`，排除空行和注释。
+- 2026-08-22 工具链实测：`moon 0.1.20260814`、`moonc v0.10.8`、`moonrun 0.1.20260814`；`moon check --target all --deny-warn` 和 `moon test --target all --deny-warn` 返回 0。native 编译输出 runtime 中 `rand_s` 的隐式声明警告，需作为工具链环境现象记录，不宣称已消除。
