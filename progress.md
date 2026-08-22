@@ -33,3 +33,4 @@
 - 基线 `moon version --all` 为 `0.1.20260814 / moonc 0.10.8`；全目标 check/test 均返回 0，native runtime 输出 `rand_s` 隐式声明警告，已记录为环境观察项。
 - 任务 2 完成：新增 `Compounding` 复利约定、`CashFlowBook` 现金流验证与按类型汇总；先观察到缺失 API 红灯，再实现并通过 types 8/8、cashflow 8/8 及全目标 check/test。
 - 任务 3 完成：新增节假日集合扩展、浮息规则与重置观察、固定/比例预付规则、支付事件展开；先观察到缺失 API 红灯，修正一处测试期望后通过 calendar 4/4、cashflow 13/13 及全目标 check/test。
+- 任务 4 完成：新增 `InstrumentLifecycle`、`ExerciseEvent/ExerciseSchedule` 和按期间重置值投影的浮息票据 API；先观察到缺失 API 红灯，修正一处基于 Actual/365F 期间的票息期望后通过 instrument 11/11 及全目标 check/test。
