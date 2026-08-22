@@ -23,6 +23,29 @@ pub fn HolidayCalendar::new(holidays : Array[@types.Date]) -> HolidayCalendar {
 }
 
 ///|
+pub fn HolidayCalendar::add_holiday(
+  self : HolidayCalendar,
+  holiday : @types.Date,
+) -> HolidayCalendar {
+  let holidays = self.holidays.copy()
+  if !self.is_holiday(holiday) { holidays.push(holiday) }
+  HolidayCalendar::new(holidays)
+}
+
+///|
+pub fn HolidayCalendar::holidays_count(self : HolidayCalendar) -> Int {
+  self.holidays.length()
+}
+
+///|
+pub fn HolidayCalendar::next_business_day(
+  self : HolidayCalendar,
+  date : @types.Date,
+) -> @types.Date {
+  self.move_to_business_day(date, 1)
+}
+
+///|
 pub fn HolidayCalendar::is_holiday(
   self : HolidayCalendar,
   date : @types.Date,
