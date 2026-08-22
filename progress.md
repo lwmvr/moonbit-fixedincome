@@ -35,3 +35,4 @@
 - 任务 3 完成：新增节假日集合扩展、浮息规则与重置观察、固定/比例预付规则、支付事件展开；先观察到缺失 API 红灯，修正一处测试期望后通过 calendar 4/4、cashflow 13/13 及全目标 check/test。
 - 任务 4 完成：新增 `InstrumentLifecycle`、`ExerciseEvent/ExerciseSchedule` 和按期间重置值投影的浮息票据 API；先观察到缺失 API 红灯，修正一处基于 Actual/365F 期间的票息期望后通过 instrument 11/11 及全目标 check/test。
 - 任务 5 完成：新增曲线报价转换、曲线节点校验、关键期限因子扰动、DV01、现金流匹配和并行情景归因；新增回归测试并修复分段曲线参考日到首节点的越界问题。curve 10/10、pricing 9/9 及全目标 check/test 通过。
+- 任务 6 完成：新增概率守恒情景树、组合价值贡献分解、组合位置构造器和稳定情景报告；scenario 10/10 及全目标 check/test 通过。

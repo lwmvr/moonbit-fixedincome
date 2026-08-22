@@ -7,6 +7,15 @@ pub(all) struct PortfolioPosition {
 } derive(@debug.Debug)
 
 ///|
+pub fn PortfolioPosition::new(
+  label : String,
+  quantity : Double,
+  cash_flows : Array[@cashflow.CashFlow],
+) -> PortfolioPosition {
+  { label, quantity, cash_flows, }
+}
+
+///|
 /// The aggregate value returned by portfolio pricing.
 pub(all) struct PortfolioValue {
   value : Double
