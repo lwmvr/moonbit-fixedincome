@@ -31,3 +31,4 @@
 - 发现 README.md 仅为入口短文，需整理为成熟开源项目首页，并清除任何不适合作为公开项目文档的内部验收措辞。
 - 完成验收增强实施计划并提交；新增 `scripts/count-moonbit-lines.ps1`，基线为 1770 行有效 `.mbt`（实现 1346、测试 424）。
 - 基线 `moon version --all` 为 `0.1.20260814 / moonc 0.10.8`；全目标 check/test 均返回 0，native runtime 输出 `rand_s` 隐式声明警告，已记录为环境观察项。
+- 任务 2 完成：新增 `Compounding` 复利约定、`CashFlowBook` 现金流验证与按类型汇总；先观察到缺失 API 红灯，再实现并通过 types 8/8、cashflow 8/8 及全目标 check/test。

@@ -38,10 +38,10 @@
 - Create: `src/types/convention.mbt`, `src/types/validation.mbt`
 - Create: `src/types/convention_test.mbt`, `src/types/validation_test.mbt`
 - Modify: `src/types/moon.pkg`, `src/types/error.mbt`, `src/cashflow/cash_flow.mbt`
-- Test: `src/types/*_test.mbt`, `src/cashflow/cashflow_test.mbt`
+- Test: `src/types/*_test.mbt`, `src/cashflow/cashflow_test.mbt`, `src/cashflow/validation_test.mbt`
 
 **Interfaces:**
-- Produces `Compounding` with simple, periodic, and continuous conversion helpers; `CashFlowValidation` with date ordering, finite amount, and kind-total checks; `CashFlowBook` with stable sorting and totals.
+- Produces `Compounding` with simple and periodic conversion helpers; `CashFlowBook` with date ordering, finite amount, kind-total checks, and range selection.
 - Consumes `Date`, `Rate`, `CashFlow`, `CashFlowKind`, and `DomainError`.
 
 - [ ] **Step 1: Add failing tests** for zero/negative/large rates, continuous-to-periodic conversion, empty books, duplicate dates, non-finite amounts, and principal/interest totals.

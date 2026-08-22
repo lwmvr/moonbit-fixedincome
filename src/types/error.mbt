@@ -5,6 +5,11 @@ pub(all) enum DomainError {
   CurrencyMismatch
   NonFiniteRate
   InvalidSchedule
+  InvalidCompounding
+  InvalidCashFlow
+  EmptyCashFlowBook
+  UnsortedCashFlows
+  NonFiniteAmount
 } derive(Eq, @debug.Debug)
 
 ///|
