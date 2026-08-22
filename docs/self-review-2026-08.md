@@ -36,5 +36,5 @@ The checked-in sample run covers 12 instruments and 57 cash flows. The recorded 
 ## Release checks
 
 - `moon publish --dry-run` packaging checks were previously verified locally.
-- Actual MoonCakes publication must be verified from the authenticated release environment after the GitHub commit is available. No publication is claimed by this checklist unless the command returns success.
+- `moon publish` completed successfully with `Server status: 200 OK` for `lwmvr/moonbit-fixedincome@0.2.0`.
 - `docs/osc2026-application.md` is intentionally left outside the change set.
