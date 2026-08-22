@@ -7,25 +7,63 @@ import {
 }
 
 // Values
+pub fn active_return(Array[Double], Array[Double]) -> Double
+
+pub fn active_returns(Array[Double], Array[Double]) -> Array[Double]
+
 pub fn amount_abs_total(Array[@cashflow.CashFlow]) -> Double
 
 pub fn amount_range(Array[@cashflow.CashFlow]) -> Double
 
 pub fn amount_variance(Array[@cashflow.CashFlow]) -> Double
 
+pub fn annualized_return(Array[Double], Double) -> Double
+
+pub fn annualized_volatility(Array[Double], Double) -> Double
+
+pub fn arithmetic_mean(Array[Double]) -> Double
+
 pub fn average_amount(Array[@cashflow.CashFlow]) -> Double
+
+pub fn best_period(Array[Double]) -> Double
+
+pub fn beta(Array[Double], Array[Double]) -> Double
 
 pub fn cash_flow_density(Array[@cashflow.CashFlow]) -> Double
 
 pub fn cash_flow_total(Array[@cashflow.CashFlow]) -> Double
 
+pub fn correlation(Array[Double], Array[Double]) -> Double
+
 pub fn count_kind(Array[@cashflow.CashFlow], @cashflow.CashFlowKind) -> Int
+
+pub fn covariance(Array[Double], Array[Double]) -> Double
+
+pub fn cumulative_path(Array[Double]) -> Array[Double]
+
+pub fn cumulative_return(Array[Double]) -> Double
 
 pub fn date_span_days(Array[@cashflow.CashFlow]) -> Int
 
+pub fn down_capture(Array[Double], Array[Double]) -> Double
+
+pub fn downside_deviation(Array[Double], Double) -> Double
+
+pub fn downside_share(Array[Double], Double) -> Double
+
+pub fn expected_shortfall(Array[Double], Double) -> Double
+
 pub fn fee_share(Array[@cashflow.CashFlow]) -> Double
 
+pub fn finite_values(Array[Double]) -> Array[Double]
+
 pub fn first_payment_date(Array[@cashflow.CashFlow]) -> @types.Date?
+
+pub fn gain_loss_ratio(Array[Double]) -> Double
+
+pub fn gain_total(Array[Double]) -> Double
+
+pub fn geometric_mean(Array[Double]) -> Double
 
 pub fn has_fee(Array[@cashflow.CashFlow]) -> Bool
 
@@ -33,29 +71,69 @@ pub fn has_interest(Array[@cashflow.CashFlow]) -> Bool
 
 pub fn has_principal(Array[@cashflow.CashFlow]) -> Bool
 
+pub fn hit_rate(Array[Double], Double) -> Double
+
+pub fn information_ratio(Array[Double], Array[Double]) -> Double
+
 pub fn interest_share(Array[@cashflow.CashFlow]) -> Double
 
 pub fn last_payment_date(Array[@cashflow.CashFlow]) -> @types.Date?
 
+pub fn loss_total(Array[Double]) -> Double
+
 pub fn maximum_amount(Array[@cashflow.CashFlow]) -> Double
+
+pub fn maximum_drawdown(Array[Double]) -> Double
+
+pub fn median(Array[Double]) -> Double
 
 pub fn minimum_amount(Array[@cashflow.CashFlow]) -> Double
 
 pub fn negative_flow_count(Array[@cashflow.CashFlow]) -> Int
 
+pub fn negative_share(Array[Double]) -> Double
+
 pub fn net_to_gross_ratio(Array[@cashflow.CashFlow]) -> Double
 
 pub fn nonzero_flow_count(Array[@cashflow.CashFlow]) -> Int
 
+pub fn payoff_ratio(Array[Double]) -> Double
+
+pub fn percentile(Array[Double], Double) -> Double
+
+pub fn percentile_rank(Array[Double], Double) -> Double
+
 pub fn positive_flow_count(Array[@cashflow.CashFlow]) -> Int
 
+pub fn positive_share(Array[Double]) -> Double
+
 pub fn principal_share(Array[@cashflow.CashFlow]) -> Double
+
+pub fn recovery_period(Array[Double]) -> Int
+
+pub fn sample_variance(Array[Double]) -> Double
+
+pub fn sharpe_ratio(Array[Double], Double) -> Double
+
+pub fn sortino_ratio(Array[Double], Double) -> Double
 
 pub fn sum_kind(Array[@cashflow.CashFlow], @cashflow.CashFlowKind) -> Double
 
 pub fn sum_negative(Array[@cashflow.CashFlow]) -> Double
 
 pub fn sum_positive(Array[@cashflow.CashFlow]) -> Double
+
+pub fn tracking_error(Array[Double], Array[Double]) -> Double
+
+pub fn up_capture(Array[Double], Array[Double]) -> Double
+
+pub fn value_at_risk(Array[Double], Double) -> Double
+
+pub fn variance(Array[Double]) -> Double
+
+pub fn volatility(Array[Double]) -> Double
+
+pub fn worst_period(Array[Double]) -> Double
 
 // Errors
 

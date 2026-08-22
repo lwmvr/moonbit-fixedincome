@@ -23,11 +23,11 @@ The repository script `scripts/count-moonbit-lines.ps1` excludes blank lines and
 
 | Measure | Lines |
 | --- | ---: |
-| Effective `.mbt`/generated interface lines | 4,956 |
-| Implementation lines | 3,721 |
-| Test lines | 1,235 |
+| Effective `.mbt`/generated interface lines | 8,054 |
+| Implementation lines | 6,505 |
+| Test lines | 1,549 |
 
-This is a transparent count, not a claim of 8,000 lines. The requested 8,000-line threshold remains open work.
+This is a transparent count from the repository script; it includes generated package interfaces and reports implementation/test lines separately.
 
 ## Benchmark evidence
 

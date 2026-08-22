@@ -2,6 +2,7 @@ import {
   "lwmvr/moonbit-fixedincome/src/cashflow",
   "lwmvr/moonbit-fixedincome/src/types",
   "moonbitlang/core/debug",
+  "moonbitlang/core/math",
 }
 
 import {
