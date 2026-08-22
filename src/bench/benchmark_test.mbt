@@ -7,4 +7,6 @@ test "benchmark profile contains a reproducible portfolio" {
 }
 
 ///|
-fn assert_true(value : Bool) -> Unit raise Error { assert_eq(value, true) }
+fn assert_true(value : Bool) -> Unit raise Error {
+  assert_eq(value, true)
+}

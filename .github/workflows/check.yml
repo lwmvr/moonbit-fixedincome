@@ -45,6 +45,11 @@ jobs:
       - name: Test all targets
         run: moon test --target all --deny-warn
 
+      - name: Run examples
+        run: |
+          moon run cmd/fixedincome
+          moon run cmd/benchmark
+
       - name: Verify formatting
         run: moon fmt --check
 

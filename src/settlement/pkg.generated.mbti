@@ -1,0 +1,58 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/settlement"
+
+import {
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct SettlementBatch {
+  legs : Array[SettlementLeg]
+} derive(@debug.Debug)
+pub fn SettlementBatch::cancelled(Self, @types.Date) -> Array[SettlementLeg]
+pub fn SettlementBatch::count(Self) -> Int
+pub fn SettlementBatch::currency_count(Self) -> Int
+pub fn SettlementBatch::gross_amount(Self, String) -> Double
+pub fn SettlementBatch::largest(Self, String) -> Double
+pub fn SettlementBatch::legs(Self) -> Array[SettlementLeg]
+pub fn SettlementBatch::net_amount(Self, String) -> Double
+pub fn SettlementBatch::net_by_currency(Self, Array[String]) -> Array[Double]
+pub fn SettlementBatch::new(Array[SettlementLeg]) -> Result[Self, SettlementError]
+pub fn SettlementBatch::pending(Self, @types.Date) -> Array[SettlementLeg]
+pub fn SettlementBatch::settled(Self, @types.Date) -> Array[SettlementLeg]
+
+pub(all) enum SettlementError {
+  EmptySettlement
+  InvalidSettlement
+  DuplicateReference
+} derive(Eq, @debug.Debug)
+
+pub(all) struct SettlementLeg {
+  reference : String
+  value_date : @types.Date
+  amount : Double
+  currency : String
+} derive(@debug.Debug)
+pub fn SettlementLeg::amount(Self) -> Double
+pub fn SettlementLeg::currency(Self) -> String
+pub fn SettlementLeg::is_settled(Self, @types.Date) -> Bool
+pub fn SettlementLeg::new(String, @types.Date, Double, String) -> Result[Self, SettlementError]
+pub fn SettlementLeg::reference(Self) -> String
+pub fn SettlementLeg::signed_amount(Self, Int) -> Double
+pub fn SettlementLeg::status(Self, @types.Date) -> SettlementStatus
+pub fn SettlementLeg::value_date(Self) -> @types.Date
+
+pub(all) enum SettlementStatus {
+  Pending
+  Settled
+  Cancelled
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,9 @@
+import {
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/double",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

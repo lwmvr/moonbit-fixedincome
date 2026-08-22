@@ -1,0 +1,66 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/metrics"
+
+import {
+  "lwmvr/moonbit-fixedincome/src/cashflow",
+  "lwmvr/moonbit-fixedincome/src/types",
+}
+
+// Values
+pub fn amount_abs_total(Array[@cashflow.CashFlow]) -> Double
+
+pub fn amount_range(Array[@cashflow.CashFlow]) -> Double
+
+pub fn amount_variance(Array[@cashflow.CashFlow]) -> Double
+
+pub fn average_amount(Array[@cashflow.CashFlow]) -> Double
+
+pub fn cash_flow_density(Array[@cashflow.CashFlow]) -> Double
+
+pub fn cash_flow_total(Array[@cashflow.CashFlow]) -> Double
+
+pub fn count_kind(Array[@cashflow.CashFlow], @cashflow.CashFlowKind) -> Int
+
+pub fn date_span_days(Array[@cashflow.CashFlow]) -> Int
+
+pub fn fee_share(Array[@cashflow.CashFlow]) -> Double
+
+pub fn first_payment_date(Array[@cashflow.CashFlow]) -> @types.Date?
+
+pub fn has_fee(Array[@cashflow.CashFlow]) -> Bool
+
+pub fn has_interest(Array[@cashflow.CashFlow]) -> Bool
+
+pub fn has_principal(Array[@cashflow.CashFlow]) -> Bool
+
+pub fn interest_share(Array[@cashflow.CashFlow]) -> Double
+
+pub fn last_payment_date(Array[@cashflow.CashFlow]) -> @types.Date?
+
+pub fn maximum_amount(Array[@cashflow.CashFlow]) -> Double
+
+pub fn minimum_amount(Array[@cashflow.CashFlow]) -> Double
+
+pub fn negative_flow_count(Array[@cashflow.CashFlow]) -> Int
+
+pub fn net_to_gross_ratio(Array[@cashflow.CashFlow]) -> Double
+
+pub fn nonzero_flow_count(Array[@cashflow.CashFlow]) -> Int
+
+pub fn positive_flow_count(Array[@cashflow.CashFlow]) -> Int
+
+pub fn principal_share(Array[@cashflow.CashFlow]) -> Double
+
+pub fn sum_kind(Array[@cashflow.CashFlow], @cashflow.CashFlowKind) -> Double
+
+pub fn sum_negative(Array[@cashflow.CashFlow]) -> Double
+
+pub fn sum_positive(Array[@cashflow.CashFlow]) -> Double
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

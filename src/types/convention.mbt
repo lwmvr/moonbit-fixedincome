@@ -5,45 +5,78 @@ pub(all) enum Compounding {
 } derive(Eq, @debug.Debug)
 
 ///|
-pub fn Compounding::simple() -> Compounding { Simple }
+pub fn Compounding::simple() -> Compounding {
+  Simple
+}
 
 ///|
-pub fn Compounding::periodic(frequency : Int) -> Result[Compounding, DomainError] {
-  if frequency <= 0 { Err(InvalidCompounding) } else { Ok(Periodic(frequency)) }
+pub fn Compounding::periodic(
+  frequency : Int,
+) -> Result[Compounding, DomainError] {
+  if frequency <= 0 {
+    Err(InvalidCompounding)
+  } else {
+    Ok(Periodic(frequency))
+  }
 }
 
 ///|
 pub fn Compounding::frequency(self : Compounding) -> Int {
-  match self { Simple => 1; Periodic(value) => value }
+  match self {
+    Simple => 1
+    Periodic(value) => value
+  }
 }
 
 ///|
-pub fn Compounding::accumulation_factor(self : Compounding, annual_rate : Double, years : Double) -> Double {
+pub fn Compounding::accumulation_factor(
+  self : Compounding,
+  annual_rate : Double,
+  years : Double,
+) -> Double {
   match self {
     Simple => 1.0 + annual_rate * years
     Periodic(frequency) => {
       let base = 1.0 + annual_rate / frequency.to_double()
-      if base <= 0.0 { 0.0 } else { real_power(base, frequency.to_double() * years) }
+      if base <= 0.0 {
+        0.0
+      } else {
+        real_power(base, frequency.to_double() * years)
+      }
     }
   }
 }
 
 ///|
-pub fn Compounding::discount_factor(self : Compounding, annual_rate : Double, years : Double) -> Double {
+pub fn Compounding::discount_factor(
+  self : Compounding,
+  annual_rate : Double,
+  years : Double,
+) -> Double {
   let factor = self.accumulation_factor(annual_rate, years)
-  if factor == 0.0 { 0.0 } else { 1.0 / factor }
+  if factor == 0.0 {
+    0.0
+  } else {
+    1.0 / factor
+  }
 }
 
 ///|
 fn real_power(base : Double, exponent : Double) -> Double {
-  if exponent == 0.0 { return 1.0 }
+  if exponent == 0.0 {
+    return 1.0
+  }
   let integer = exponent.to_int()
   let fraction = exponent - integer.to_double()
   let mut result = 1.0
   if integer >= 0 {
-    for _ in 0..<integer { result = result * base }
+    for _ in 0..<integer {
+      result = result * base
+    }
   } else {
-    for _ in 0..<-integer { result = result / base }
+    for _ in 0..<-integer {
+      result = result / base
+    }
   }
   result * real_exp(real_log(base) * fraction)
 }

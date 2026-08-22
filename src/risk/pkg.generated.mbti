@@ -1,0 +1,54 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/risk"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct RiskBook {
+  limits : Array[RiskLimit]
+  exposures : Array[RiskExposure]
+} derive(@debug.Debug)
+pub fn RiskBook::absolute_exposure(Self, String) -> Double
+pub fn RiskBook::breached(Self, String) -> Bool
+pub fn RiskBook::count(Self) -> Int
+pub fn RiskBook::exposure(Self, String) -> Double
+pub fn RiskBook::factors(Self) -> Array[String]
+pub fn RiskBook::headroom(Self, String) -> Double
+pub fn RiskBook::is_within(Self, String, Double) -> Bool
+pub fn RiskBook::limits(Self) -> Array[Double]
+pub fn RiskBook::new(Array[RiskLimit]) -> Result[Self, RiskError]
+pub fn RiskBook::record(Self, String, Double) -> Result[Unit, RiskError]
+pub fn RiskBook::utilization(Self, String) -> Double
+
+pub(all) enum RiskError {
+  InvalidRiskLimit
+  DuplicateRiskFactor
+  UnknownRiskFactor
+  InvalidExposure
+} derive(Eq, @debug.Debug)
+
+pub(all) struct RiskExposure {
+  factor : String
+  signed : Double
+} derive(@debug.Debug)
+pub fn RiskExposure::factor(Self) -> String
+pub fn RiskExposure::new(String, Double) -> Result[Self, RiskError]
+pub fn RiskExposure::signed(Self) -> Double
+
+pub(all) struct RiskLimit {
+  factor : String
+  limit : Double
+} derive(@debug.Debug)
+pub fn RiskLimit::factor(Self) -> String
+pub fn RiskLimit::limit(Self) -> Double
+pub fn RiskLimit::new(String, Double) -> Result[Self, RiskError]
+
+// Type aliases
+
+// Traits

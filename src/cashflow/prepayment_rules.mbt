@@ -6,7 +6,9 @@ pub(all) enum PrepaymentRule {
 } derive(@debug.Debug)
 
 ///|
-pub fn PrepaymentRule::fixed(amount : Double) -> Result[PrepaymentRule, @types.DomainError] {
+pub fn PrepaymentRule::fixed(
+  amount : Double,
+) -> Result[PrepaymentRule, @types.DomainError] {
   if amount < 0.0 || amount.is_nan() || amount.is_inf() {
     Err(@types.InvalidMoney)
   } else {
@@ -15,7 +17,9 @@ pub fn PrepaymentRule::fixed(amount : Double) -> Result[PrepaymentRule, @types.D
 }
 
 ///|
-pub fn PrepaymentRule::percentage(value : Double) -> Result[PrepaymentRule, @types.DomainError] {
+pub fn PrepaymentRule::percentage(
+  value : Double,
+) -> Result[PrepaymentRule, @types.DomainError] {
   if value < 0.0 || value > 1.0 || value.is_nan() || value.is_inf() {
     Err(@types.InvalidMoney)
   } else {
@@ -24,7 +28,9 @@ pub fn PrepaymentRule::percentage(value : Double) -> Result[PrepaymentRule, @typ
 }
 
 ///|
-pub fn PrepaymentRule::none() -> PrepaymentRule { None }
+pub fn PrepaymentRule::none() -> PrepaymentRule {
+  None
+}
 
 ///|
 pub fn PrepaymentRule::amount(

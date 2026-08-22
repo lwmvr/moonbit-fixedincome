@@ -8,11 +8,13 @@ pub(all) struct BenchmarkResult {
 ///|
 pub fn run_benchmark() -> Result[BenchmarkResult, @types.DomainError] {
   let reference = @types.Date::new(2025, 1, 2).unwrap()
-  let curve = @curve.DiscountCurve::flat(@curve.FlatCurve::new(reference, 0.0435).unwrap())
+  let curve = @curve.DiscountCurve::flat(
+    @curve.FlatCurve::new(reference, 0.0435).unwrap(),
+  )
   let mut total = 0.0
   let mut cash_flow_count = 0
   for index in 0..<12 {
-    let maturity = reference.add_months(12 + (index % 5) * 6)
+    let maturity = reference.add_months(12 + index % 5 * 6)
     let bond = @instrument.FixedRateBond::new(
       reference,
       maturity,
@@ -25,17 +27,19 @@ pub fn run_benchmark() -> Result[BenchmarkResult, @types.DomainError] {
     )
     match bond {
       Err(error) => return Err(error)
-      Ok(value) => match value.cash_flows() {
-        Err(error) => return Err(error)
-        Ok(flows) => match @pricing.present_value(flows, curve) {
+      Ok(value) =>
+        match value.cash_flows() {
           Err(error) => return Err(error)
-          Ok(result) => {
-            total = total + result.value
-            cash_flow_count = cash_flow_count + flows.length()
-          }
+          Ok(flows) =>
+            match @pricing.present_value(flows, curve) {
+              Err(error) => return Err(error)
+              Ok(result) => {
+                total = total + result.value
+                cash_flow_count = cash_flow_count + flows.length()
+              }
+            }
         }
-      }
     }
   }
-  Ok({ instrument_count: 12, cash_flow_count, present_value: total, })
+  Ok({ instrument_count: 12, cash_flow_count, present_value: total })
 }

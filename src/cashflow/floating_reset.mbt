@@ -15,14 +15,13 @@ pub fn FloatingRateRule::new(
     return Err(@types.NonFiniteRate)
   }
   match cap {
-    Some(value) => {
+    Some(value) =>
       if value.is_nan() || value.is_inf() || value < floor {
         Err(@types.InvalidSchedule)
       } else {
-        Ok({ spread, floor, cap, })
+        Ok({ spread, floor, cap })
       }
-    }
-    None => Ok({ spread, floor, cap, })
+    None => Ok({ spread, floor, cap })
   }
 }
 
@@ -33,7 +32,10 @@ pub fn FloatingRateRule::coupon_rate(
 ) -> Double {
   let raw = reference_rate + self.spread
   let floored = Double::max(raw, self.floor)
-  match self.cap { Some(value) => Double::min(floored, value); None => floored }
+  match self.cap {
+    Some(value) => Double::min(floored, value)
+    None => floored
+  }
 }
 
 ///|
@@ -43,7 +45,10 @@ pub fn FloatingRateRule::coupon_amount(
   notional : Double,
   year_fraction : Double,
 ) -> Result[Double, @types.DomainError] {
-  if notional < 0.0 || year_fraction < 0.0 || notional.is_nan() || year_fraction.is_nan() {
+  if notional < 0.0 ||
+    year_fraction < 0.0 ||
+    notional.is_nan() ||
+    year_fraction.is_nan() {
     return Err(@types.InvalidMoney)
   }
   Ok(notional * self.coupon_rate(reference_rate) * year_fraction)
@@ -65,10 +70,12 @@ pub fn ResetObservation::new(
   if reference_rate.is_nan() || reference_rate.is_inf() || publication_lag < 0 {
     return Err(@types.InvalidSchedule)
   }
-  Ok({ fixing_date, reference_rate, publication_lag, })
+  Ok({ fixing_date, reference_rate, publication_lag })
 }
 
 ///|
-pub fn ResetObservation::publication_date(self : ResetObservation) -> @types.Date {
+pub fn ResetObservation::publication_date(
+  self : ResetObservation,
+) -> @types.Date {
   self.fixing_date.add_days(self.publication_lag)
 }

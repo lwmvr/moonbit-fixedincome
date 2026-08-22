@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/reporting"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) enum ReportError {
+  InvalidReport
+  DuplicateMetric
+  MissingMetric
+} derive(Eq, @debug.Debug)
+
+pub(all) struct ReportRow {
+  name : String
+  value : Double
+  unit : String
+} derive(@debug.Debug)
+pub fn ReportRow::name(Self) -> String
+pub fn ReportRow::new(String, Double, String) -> Result[Self, ReportError]
+pub fn ReportRow::unit(Self) -> String
+pub fn ReportRow::value(Self) -> Double
+
+pub(all) struct ReportTable {
+  title : String
+  rows : Array[ReportRow]
+} derive(@debug.Debug)
+pub fn ReportTable::add(Self, String, Double, String) -> Result[Unit, ReportError]
+pub fn ReportTable::average(Self) -> Double
+pub fn ReportTable::count(Self) -> Int
+pub fn ReportTable::find(Self, String) -> Result[ReportRow, ReportError]
+pub fn ReportTable::maximum(Self) -> Double
+pub fn ReportTable::minimum(Self) -> Double
+pub fn ReportTable::new(String) -> Result[Self, ReportError]
+pub fn ReportTable::row(Self, Int) -> Result[ReportRow, ReportError]
+pub fn ReportTable::rows(Self) -> Array[ReportRow]
+pub fn ReportTable::scaled(Self, Double) -> Result[Self, ReportError]
+pub fn ReportTable::title(Self) -> String
+pub fn ReportTable::to_csv(Self) -> String
+pub fn ReportTable::total(Self) -> Double
+
+// Type aliases
+
+// Traits

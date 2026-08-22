@@ -10,6 +10,8 @@ pub(all) enum DomainError {
   EmptyCashFlowBook
   UnsortedCashFlows
   NonFiniteAmount
+  InvalidAllocation
+  IncompatibleScale
 } derive(Eq, @debug.Debug)
 
 ///|

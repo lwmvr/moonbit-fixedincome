@@ -8,10 +8,9 @@ test "periodic compounding discounts a rate by a fractional year" {
 ///|
 test "simple compounding accepts zero and negative rates" {
   let simple = Compounding::simple()
-  assert_true(Tolerance::new(0.000001).is_close(
-    simple.accumulation_factor(0.0, 2.0),
-    1.0,
-  ))
+  assert_true(
+    Tolerance::new(0.000001).is_close(simple.accumulation_factor(0.0, 2.0), 1.0),
+  )
   assert_true(simple.accumulation_factor(-0.02, 1.0) < 1.0)
 }
 

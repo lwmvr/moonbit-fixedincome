@@ -1,0 +1,61 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/quality"
+
+import {
+  "lwmvr/moonbit-fixedincome/src/cashflow",
+  "lwmvr/moonbit-fixedincome/src/curve",
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn check_amounts(Array[Double]) -> CheckReport
+
+pub fn check_cash_flows(Array[@cashflow.CashFlow], @types.Date) -> CheckReport
+
+pub fn check_curve(@curve.DiscountCurve, @types.Date) -> CheckReport
+
+pub fn check_date_order(Array[@types.Date]) -> CheckReport
+
+pub fn check_discount_factors(Array[Double]) -> CheckReport
+
+pub fn check_probability_sum(Array[Double]) -> CheckReport
+
+pub fn check_rates(Array[Double]) -> CheckReport
+
+pub fn check_weights(Array[Double]) -> CheckReport
+
+pub fn combine_reports(Array[CheckReport]) -> CheckReport
+
+pub fn run_basic_suite(Array[@types.Date], Array[Double], Array[Double], Array[Double]) -> CheckReport
+
+// Errors
+
+// Types and methods
+pub(all) struct CheckFinding {
+  code : String
+  severity : CheckSeverity
+  message : String
+} derive(@debug.Debug)
+pub fn CheckFinding::is_error(Self) -> Bool
+pub fn CheckFinding::new(String, CheckSeverity, String) -> Self
+
+pub(all) struct CheckReport {
+  findings : Array[CheckFinding]
+} derive(@debug.Debug)
+pub fn CheckReport::add(Self, CheckFinding) -> Self
+pub fn CheckReport::count(Self) -> Int
+pub fn CheckReport::error_count(Self) -> Int
+pub fn CheckReport::findings(Self) -> Array[CheckFinding]
+pub fn CheckReport::has_errors(Self) -> Bool
+pub fn CheckReport::new() -> Self
+
+pub(all) enum CheckSeverity {
+  Info
+  Warning
+  Error
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits

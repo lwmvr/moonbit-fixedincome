@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Added validated market quotes, compounding, cash-flow books, forecasts, ledgers, and waterfalls.
+- Added floating reset rules, exercise schedules, curve calibration and diagnostics, key-rate analytics, matching, attribution, portfolio exposure, projections, and validation reports.
+- Added reproducible benchmark fixtures, boundary checks, and cross-platform example execution in CI.
+
 ## 0.1.0
 
 - Added domain-safe dates, money, rates, calendars, day counts, and schedules.

@@ -4,6 +4,7 @@ package "lwmvr/moonbit-fixedincome/src/instrument"
 import {
   "lwmvr/moonbit-fixedincome/src/calendar",
   "lwmvr/moonbit-fixedincome/src/cashflow",
+  "lwmvr/moonbit-fixedincome/src/curve",
   "lwmvr/moonbit-fixedincome/src/types",
   "moonbitlang/core/debug",
 }
@@ -31,13 +32,17 @@ pub(all) struct CallExercise {
   date : @types.Date
   price : Double
 } derive(@debug.Debug)
+pub fn CallExercise::new(@types.Date, Double) -> Self
 
 pub(all) struct CallableBond {
   underlying : FixedRateBond
   exercises : Array[CallExercise]
 } derive(@debug.Debug)
 pub fn CallableBond::call_price(Self, @types.Date) -> Result[Double, @types.DomainError]
+pub fn CallableBond::exercise_count(Self) -> Int
+pub fn CallableBond::exercise_dates(Self) -> Array[@types.Date]
 pub fn CallableBond::first_call(Self) -> CallExercise?
+pub fn CallableBond::has_exercise_on(Self, @types.Date) -> Bool
 pub fn CallableBond::new(FixedRateBond, Array[CallExercise]) -> Result[Self, @types.DomainError]
 
 pub(all) struct CashFlowTree {
@@ -54,6 +59,22 @@ pub(all) struct CashFlowTreeNode {
   label : String
 } derive(@debug.Debug)
 
+pub(all) enum ExerciseEvent {
+  Call(@types.Date, Double)
+  Put(@types.Date, Double)
+} derive(@debug.Debug)
+pub fn ExerciseEvent::call(@types.Date, Double) -> Self
+pub fn ExerciseEvent::date(Self) -> @types.Date
+pub fn ExerciseEvent::price(Self) -> Double
+pub fn ExerciseEvent::put(@types.Date, Double) -> Self
+
+pub(all) struct ExerciseSchedule {
+  events : Array[ExerciseEvent]
+} derive(@debug.Debug)
+pub fn ExerciseSchedule::events(Self) -> Array[ExerciseEvent]
+pub fn ExerciseSchedule::first_after(Self, @types.Date) -> ExerciseEvent?
+pub fn ExerciseSchedule::new(Array[ExerciseEvent]) -> Result[Self, @types.DomainError]
+
 pub(all) struct FixedRateBond {
   start : @types.Date
   maturity : @types.Date
@@ -64,8 +85,13 @@ pub(all) struct FixedRateBond {
   calendar : @calendar.HolidayCalendar
   convention : @calendar.BusinessDayConvention
 } derive(@debug.Debug)
+pub fn FixedRateBond::cash_flow_count(Self) -> Result[Int, @types.DomainError]
 pub fn FixedRateBond::cash_flows(Self) -> Result[Array[@cashflow.CashFlow], @types.DomainError]
+pub fn FixedRateBond::coupon_rate(Self) -> Double
+pub fn FixedRateBond::maturity_date(Self) -> @types.Date
 pub fn FixedRateBond::new(@types.Date, @types.Date, Double, Double, @calendar.Frequency, @calendar.DayCount, @calendar.HolidayCalendar, @calendar.BusinessDayConvention) -> Result[Self, @types.DomainError]
+pub fn FixedRateBond::notional_amount(Self) -> Double
+pub fn FixedRateBond::scaled_cash_flows(Self, Double) -> Result[Array[@cashflow.CashFlow], @types.DomainError]
 
 pub(all) struct FloatingRateNote {
   start : @types.Date
@@ -78,7 +104,18 @@ pub(all) struct FloatingRateNote {
   convention : @calendar.BusinessDayConvention
 } derive(@debug.Debug)
 pub fn FloatingRateNote::cash_flows(Self, Double) -> Result[Array[@cashflow.CashFlow], @types.DomainError]
+pub fn FloatingRateNote::cash_flows_with_rule(Self, @cashflow.FloatingRateRule, Array[Double]) -> Result[Array[@cashflow.CashFlow], @types.DomainError]
 pub fn FloatingRateNote::new(@types.Date, @types.Date, Double, Double, @calendar.Frequency, @calendar.DayCount, @calendar.HolidayCalendar, @calendar.BusinessDayConvention) -> Result[Self, @types.DomainError]
+
+pub(all) struct InstrumentLifecycle {
+  issue_date : @types.Date
+  maturity_date : @types.Date
+} derive(@debug.Debug)
+pub fn InstrumentLifecycle::days_remaining(Self, @types.Date) -> Int
+pub fn InstrumentLifecycle::is_active(Self, @types.Date) -> Bool
+pub fn InstrumentLifecycle::issue_date(Self) -> @types.Date
+pub fn InstrumentLifecycle::maturity_date(Self) -> @types.Date
+pub fn InstrumentLifecycle::new(@types.Date, @types.Date) -> Result[Self, @types.DomainError]
 
 pub(all) struct ZeroCouponNote {
   start : @types.Date
@@ -86,6 +123,7 @@ pub(all) struct ZeroCouponNote {
   notional : Double
 } derive(@debug.Debug)
 pub fn ZeroCouponNote::cash_flows(Self) -> Result[Array[@cashflow.CashFlow], @types.DomainError]
+pub fn ZeroCouponNote::discounted_cash_flow(Self, @curve.DiscountCurve) -> Result[Double, @types.DomainError]
 pub fn ZeroCouponNote::new(@types.Date, @types.Date, Double) -> Result[Self, @types.DomainError]
 
 // Type aliases

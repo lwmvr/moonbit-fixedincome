@@ -10,17 +10,57 @@ import {
 // Values
 pub fn accrued_interest(Double, Double, @calendar.SchedulePeriod, @types.Date, @calendar.DayCount) -> Double
 
+pub fn apply_waterfall(Double, Array[WaterfallStep]) -> Result[Array[WaterfallAllocation], @types.DomainError]
+
+pub fn cash_flow_statistics(Array[CashFlow], @types.Date) -> Result[CashFlowStatistics, @types.DomainError]
+
 pub fn equal_payment_schedule(Array[@calendar.SchedulePeriod], Double, Double, Array[Prepayment]) -> Result[Array[LoanPayment], @types.DomainError]
 
 pub fn equal_principal_schedule(Array[@calendar.SchedulePeriod], Double, Double, Array[Prepayment]) -> Result[Array[LoanPayment], @types.DomainError]
+
+pub fn expand_payment_events(Array[PaymentEvent]) -> Result[Array[CashFlow], @types.DomainError]
 
 pub fn filter_kind(Array[CashFlow], CashFlowKind) -> Array[CashFlow]
 
 pub fn fixed_coupon_cash_flows(Array[@calendar.SchedulePeriod], Double, Double) -> Result[Array[CashFlow], @types.DomainError]
 
+pub fn forecast_at(Array[ForecastPoint], @types.Date) -> ForecastPoint?
+
+pub fn forecast_minimum_balance(Array[ForecastPoint]) -> Double
+
+pub fn forecast_negative_count(Array[ForecastPoint]) -> Int
+
+pub fn forecast_peak_balance(Array[ForecastPoint]) -> Double
+
+pub fn forecast_points(Double, Array[CashFlow]) -> Result[Array[ForecastPoint], @types.DomainError]
+
+pub fn forecast_total_inflow(Array[ForecastPoint]) -> Double
+
+pub fn forecast_total_outflow(Array[ForecastPoint]) -> Double
+
+pub fn interest_share(LoanSummary) -> Double
+
+pub fn loan_balance_path(Array[LoanPayment]) -> Array[Double]
+
+pub fn loan_payment_total(LoanPayment) -> Double
+
+pub fn merge_cash_flows(Array[CashFlow]) -> Result[Array[CashFlow], @types.DomainError]
+
+pub fn payment_at(Array[LoanPayment], @types.Date) -> LoanPayment?
+
 pub fn scale_cash_flows(Array[CashFlow], Double) -> Result[Array[CashFlow], @types.DomainError]
 
 pub fn summarize(Array[CashFlow]) -> CashFlowSummary
+
+pub fn summarize_loan_payments(Array[LoanPayment]) -> Result[LoanSummary, @types.DomainError]
+
+pub fn validate_loan_payments(Array[LoanPayment]) -> Result[Int, @types.DomainError]
+
+pub fn waterfall_allocated(Array[WaterfallAllocation]) -> Double
+
+pub fn waterfall_is_priority_ordered(Array[WaterfallAllocation]) -> Bool
+
+pub fn waterfall_remaining(Array[WaterfallAllocation], Double) -> Double
 
 // Errors
 
@@ -33,12 +73,38 @@ pub(all) struct CashFlow {
 } derive(@debug.Debug)
 pub fn CashFlow::new(@types.Date, Double, CashFlowKind, String) -> Result[Self, @types.DomainError]
 
+pub(all) struct CashFlowBook {
+  flows : Array[CashFlow]
+} derive(@debug.Debug)
+pub fn CashFlowBook::between(Self, @types.Date, @types.Date) -> Array[CashFlow]
+pub fn CashFlowBook::flows(Self) -> Array[CashFlow]
+pub fn CashFlowBook::len(Self) -> Int
+pub fn CashFlowBook::new(Array[CashFlow]) -> Result[Self, @types.DomainError]
+pub fn CashFlowBook::total(Self) -> Double
+pub fn CashFlowBook::total_by_kind(Self, CashFlowKind) -> Double
+
 pub(all) enum CashFlowKind {
   Interest
   Principal
   Prepayment
   Fee
 } derive(Eq, @debug.Debug)
+
+pub(all) struct CashFlowLedger {
+  entries : Array[CashFlow]
+} derive(@debug.Debug)
+pub fn CashFlowLedger::empty() -> Self
+pub fn CashFlowLedger::entries(Self) -> Array[CashFlow]
+pub fn CashFlowLedger::record(Self, CashFlow) -> Self
+pub fn CashFlowLedger::total(Self) -> Double
+
+pub(all) struct CashFlowStatistics {
+  count : Int
+  total : Double
+  interest_total : Double
+  principal_total : Double
+  weighted_years : Double
+} derive(@debug.Debug)
 
 pub(all) struct CashFlowSummary {
   total : Double
@@ -49,6 +115,23 @@ pub(all) struct CashFlowSummary {
   count : Int
 } derive(@debug.Debug)
 
+pub(all) struct FloatingRateRule {
+  spread : Double
+  floor : Double
+  cap : Double?
+} derive(@debug.Debug)
+pub fn FloatingRateRule::coupon_amount(Self, Double, Double, Double) -> Result[Double, @types.DomainError]
+pub fn FloatingRateRule::coupon_rate(Self, Double) -> Double
+pub fn FloatingRateRule::new(Double, Double, Double?) -> Result[Self, @types.DomainError]
+
+pub(all) struct ForecastPoint {
+  date : @types.Date
+  opening_balance : Double
+  inflow : Double
+  outflow : Double
+  closing_balance : Double
+} derive(@debug.Debug)
+
 pub(all) struct LoanPayment {
   date : @types.Date
   interest : Double
@@ -57,11 +140,69 @@ pub(all) struct LoanPayment {
   balance : Double
 } derive(@debug.Debug)
 
+pub(all) struct LoanSummary {
+  payment_count : Int
+  principal_total : Double
+  interest_total : Double
+  prepayment_total : Double
+  final_balance : Double
+  peak_interest : Double
+} derive(@debug.Debug)
+
+pub(all) enum PaymentEvent {
+  Interest(@types.Date, Double, String)
+  Principal(@types.Date, Double, String)
+  Fee(@types.Date, Double, String)
+} derive(@debug.Debug)
+pub fn PaymentEvent::fee(@types.Date, Double, String) -> Self
+pub fn PaymentEvent::interest(@types.Date, Double, String) -> Self
+pub fn PaymentEvent::principal(@types.Date, Double, String) -> Self
+
 pub(all) struct Prepayment {
   date : @types.Date
   amount : Double
 } derive(@debug.Debug)
 pub fn Prepayment::new(@types.Date, Double) -> Self
+
+pub(all) enum PrepaymentRule {
+  Fixed(Double)
+  Percentage(Double)
+  None
+} derive(@debug.Debug)
+pub fn PrepaymentRule::amount(Self, Double) -> Result[Double, @types.DomainError]
+pub fn PrepaymentRule::fixed(Double) -> Result[Self, @types.DomainError]
+pub fn PrepaymentRule::none() -> Self
+pub fn PrepaymentRule::percentage(Double) -> Result[Self, @types.DomainError]
+pub fn PrepaymentRule::remaining_after(Self, Double) -> Result[Double, @types.DomainError]
+
+pub(all) struct ResetObservation {
+  fixing_date : @types.Date
+  reference_rate : Double
+  publication_lag : Int
+} derive(@debug.Debug)
+pub fn ResetObservation::new(@types.Date, Double, Int) -> Result[Self, @types.DomainError]
+pub fn ResetObservation::publication_date(Self) -> @types.Date
+
+pub(all) struct WaterfallAllocation {
+  kind : WaterfallKind
+  amount : Double
+  remaining : Double
+} derive(@debug.Debug)
+
+pub(all) enum WaterfallKind {
+  SeniorInterest
+  SeniorPrincipal
+  JuniorInterest
+  JuniorPrincipal
+  Residual
+} derive(Eq, @debug.Debug)
+
+pub(all) struct WaterfallStep {
+  kind : WaterfallKind
+  priority : Int
+  target : Double
+} derive(@debug.Debug)
+pub fn WaterfallStep::new(WaterfallKind, Int, Double) -> Result[Self, @types.DomainError]
 
 // Type aliases
 

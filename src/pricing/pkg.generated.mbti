@@ -9,19 +9,64 @@ import {
 }
 
 // Values
+pub fn break_even_yield(Array[@cashflow.CashFlow], @types.Date, Double) -> Result[Double, @types.DomainError]
+
+pub fn carry_value(Array[@cashflow.CashFlow], @types.Date, @types.Date) -> Result[Double, @types.DomainError]
+
+pub fn cash_flow_match(Array[@cashflow.CashFlow], Array[@cashflow.CashFlow]) -> Result[CashFlowMatchResult, @types.DomainError]
+
+pub fn cash_flow_total(Array[@cashflow.CashFlow]) -> Double
+
 pub fn clean_price(Double, Double) -> Double
+
+pub fn convexity_weighted_value(Array[CurveMetric]) -> Double
+
+pub fn curve_metrics(Array[@cashflow.CashFlow], @types.Date, Double) -> Result[CurveMetric, @types.DomainError]
+
+pub fn duration_weighted_value(Array[CurveMetric]) -> Double
+
+pub fn dv01(Array[@cashflow.CashFlow], @curve.DiscountCurve) -> Result[Double, @types.DomainError]
+
+pub fn parallel_attribution(Array[@cashflow.CashFlow], @curve.DiscountCurve, Double) -> Result[AttributionReport, @types.DomainError]
 
 pub fn parallel_rate_sensitivity(Array[@cashflow.CashFlow], @curve.DiscountCurve, Double) -> Result[CurveSensitivity, @types.DomainError]
 
 pub fn present_value(Array[@cashflow.CashFlow], @curve.DiscountCurve) -> Result[PresentValueResult, @types.DomainError]
 
+pub fn price_change_from_duration(Double, Double, Double, Double) -> Result[Double, @types.DomainError]
+
+pub fn price_from_yield(Array[@cashflow.CashFlow], @types.Date, Double) -> Result[Double, @types.DomainError]
+
 pub fn risk_metrics(Array[@cashflow.CashFlow], @types.Date, Double) -> Result[RiskMetrics, @types.DomainError]
+
+pub fn simple_holding_return(Double, Double, Double) -> Result[Double, @types.DomainError]
+
+pub fn weighted_average_life(Array[@cashflow.CashFlow], @types.Date) -> Result[Double, @types.DomainError]
 
 pub fn yield_to_maturity(Array[@cashflow.CashFlow], Double, @types.Date, Double, Double) -> Result[YieldResult, @types.DomainError]
 
 // Errors
 
 // Types and methods
+pub(all) struct AttributionReport {
+  base : Double
+  shocked : Double
+  change : Double
+  relative : Double
+} derive(@debug.Debug)
+
+pub(all) struct CashFlowMatchResult {
+  matched_amount : Double
+  target_amount : Double
+  residual : Double
+} derive(@debug.Debug)
+
+pub(all) struct CurveMetric {
+  present_value : Double
+  duration : Double
+  convexity : Double
+} derive(@debug.Debug)
+
 pub(all) struct CurveSensitivity {
   base_value : Double
   shocked_value : Double

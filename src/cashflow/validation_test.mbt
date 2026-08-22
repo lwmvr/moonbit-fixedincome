@@ -20,9 +20,8 @@ test "cash-flow book reports totals by kind" {
     CashFlow::new(date, 100.0, Principal, "principal").unwrap(),
   ]
   let book = CashFlowBook::new(flows).unwrap()
-  assert_true(@types.Tolerance::new(0.000001).is_close(
-    book.total_by_kind(Interest),
-    10.0,
-  ))
+  assert_true(
+    @types.Tolerance::new(0.000001).is_close(book.total_by_kind(Interest), 10.0),
+  )
   assert_eq(book.len(), 2)
 }

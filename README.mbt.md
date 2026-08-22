@@ -9,6 +9,7 @@
 - Equal-principal and equal-payment loan schedules with explicit prepayment events.
 - Flat and piecewise discount curves, present value, simple-yield solving, clean/dirty price, duration, convexity, and flat-curve stress tests.
 - Floating-rate note projection, callable exercise metadata, probability-weighted cash-flow trees, parallel curve sensitivity, and portfolio aggregation.
+- Cash-flow books, ledgers, forecasts, waterfalls, quote batches, curve calibration, projections, risk snapshots, validation reports, and portfolio exposure analytics.
 - Cross-platform CI for wasm, wasm-gc, JavaScript, and native targets, with a manual MoonCakes publishing workflow.
 
 The library intentionally does not connect to live prices, provide investment advice, or claim production trading-system compliance.
@@ -30,10 +31,11 @@ moon check --deny-warn
 moon test --deny-warn
 moon fmt --check
 moon info
-git diff --exit-code
+moon run cmd/fixedincome
+moon run cmd/benchmark
 ```
 
-The current MoonBit 0.10.4 CLI does not accept `--deny-warn` on `moon fmt` or `moon info`; the repository uses `moon fmt --check` and `moon info` followed by generated-interface diff checks. `moon check --deny-warn` and `moon test --deny-warn` are enforced.
+The repository uses the strict flags supported by the current stable CLI and checks generated interfaces after `moon info`.
 
 ## Provenance and license
 

@@ -1,0 +1,60 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/portfolio"
+
+import {
+  "lwmvr/moonbit-fixedincome/src/cashflow",
+  "lwmvr/moonbit-fixedincome/src/curve",
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn exposure(PortfolioBook) -> PortfolioExposure
+
+pub fn exposure_by_date(PortfolioBook, @types.Date) -> Double
+
+pub fn exposure_by_kind(PortfolioBook, @cashflow.CashFlowKind) -> Double
+
+pub fn portfolio_cash_flow_count(PortfolioBook) -> Int
+
+pub fn portfolio_has_negative_exposure(PortfolioBook) -> Bool
+
+pub fn portfolio_net_income(PortfolioBook, @types.Date, @types.Date) -> Double
+
+// Errors
+
+// Types and methods
+pub(all) struct Holding {
+  label : String
+  quantity : Double
+  cash_flows : Array[@cashflow.CashFlow]
+} derive(@debug.Debug)
+pub fn Holding::cash_flows(Self) -> Array[@cashflow.CashFlow]
+pub fn Holding::label(Self) -> String
+pub fn Holding::new(String, Double, Array[@cashflow.CashFlow]) -> Self
+pub fn Holding::quantity(Self) -> Double
+
+pub(all) struct PortfolioBook {
+  holdings : Array[Holding]
+} derive(@debug.Debug)
+pub fn PortfolioBook::aggregate_cash_flows(Self) -> Result[Array[@cashflow.CashFlow], @types.DomainError]
+pub fn PortfolioBook::count(Self) -> Int
+pub fn PortfolioBook::holdings(Self) -> Array[Holding]
+pub fn PortfolioBook::labels(Self) -> Array[String]
+pub fn PortfolioBook::new(Array[Holding]) -> Result[Self, @types.DomainError]
+pub fn PortfolioBook::position_value(Self, Int, @curve.DiscountCurve) -> Result[Double, @types.DomainError]
+pub fn PortfolioBook::present_value(Self, @curve.DiscountCurve) -> Result[Double, @types.DomainError]
+pub fn PortfolioBook::total_quantity(Self) -> Double
+pub fn PortfolioBook::weights(Self) -> Array[Double]
+
+pub(all) struct PortfolioExposure {
+  holding_count : Int
+  cash_flow_count : Int
+  positive_amount : Double
+  negative_amount : Double
+  net_amount : Double
+} derive(@debug.Debug)
+
+// Type aliases
+
+// Traits

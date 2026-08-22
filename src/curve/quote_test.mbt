@@ -9,10 +9,13 @@ test "simple rate quote converts to a discount factor" {
 
 ///|
 test "curve quote rejects a maturity before the reference date" {
-  match CurveQuote::from_discount_factor(
-    @types.Date::new(2024, 1, 1).unwrap(),
-    0.95,
-  ).unwrap().discount_factor(@types.Date::new(2025, 1, 1).unwrap()) {
+  match
+    CurveQuote::from_discount_factor(
+      @types.Date::new(2024, 1, 1).unwrap(),
+      0.95,
+    )
+    .unwrap()
+    .discount_factor(@types.Date::new(2025, 1, 1).unwrap()) {
     Ok(_) => fail("quote maturity must be after reference")
     Err(_) => ()
   }

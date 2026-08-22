@@ -6,17 +6,29 @@ pub(all) enum PaymentEvent {
 } derive(@debug.Debug)
 
 ///|
-pub fn PaymentEvent::interest(date : @types.Date, amount : Double, label : String) -> PaymentEvent {
+pub fn PaymentEvent::interest(
+  date : @types.Date,
+  amount : Double,
+  label : String,
+) -> PaymentEvent {
   Interest(date, amount, label)
 }
 
 ///|
-pub fn PaymentEvent::principal(date : @types.Date, amount : Double, label : String) -> PaymentEvent {
+pub fn PaymentEvent::principal(
+  date : @types.Date,
+  amount : Double,
+  label : String,
+) -> PaymentEvent {
   Principal(date, amount, label)
 }
 
 ///|
-pub fn PaymentEvent::fee(date : @types.Date, amount : Double, label : String) -> PaymentEvent {
+pub fn PaymentEvent::fee(
+  date : @types.Date,
+  amount : Double,
+  label : String,
+) -> PaymentEvent {
   Fee(date, amount, label)
 }
 
@@ -37,8 +49,10 @@ pub fn expand_payment_events(
       None => ()
     }
     let flow = match event {
-      Interest(date, amount, label) => CashFlow::new(date, amount, Interest, label)
-      Principal(date, amount, label) => CashFlow::new(date, amount, Principal, label)
+      Interest(date, amount, label) =>
+        CashFlow::new(date, amount, Interest, label)
+      Principal(date, amount, label) =>
+        CashFlow::new(date, amount, Principal, label)
       Fee(date, amount, label) => CashFlow::new(date, amount, Fee, label)
     }
     match flow {

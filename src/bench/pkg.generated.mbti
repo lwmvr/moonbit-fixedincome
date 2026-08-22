@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/bench"
+
+import {
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn run_benchmark() -> Result[BenchmarkResult, @types.DomainError]
+
+// Errors
+
+// Types and methods
+pub(all) struct BenchmarkResult {
+  instrument_count : Int
+  cash_flow_count : Int
+  present_value : Double
+} derive(@debug.Debug)
+
+// Type aliases
+
+// Traits

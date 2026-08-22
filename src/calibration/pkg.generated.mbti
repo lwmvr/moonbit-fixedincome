@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/calibration"
+
+import {
+  "lwmvr/moonbit-fixedincome/src/curve",
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn calibrate_piecewise(@types.Date, Array[CalibrationPoint]) -> Result[CalibrationResult, @types.DomainError]
+
+pub fn calibrated_curve(CalibrationResult) -> @curve.DiscountCurve
+
+pub fn calibration_error(CalibrationResult) -> Double
+
+// Errors
+
+// Types and methods
+pub(all) struct CalibrationPoint {
+  maturity : @types.Date
+  discount_factor : Double
+} derive(@debug.Debug)
+pub fn CalibrationPoint::new(@types.Date, Double) -> Result[Self, @types.DomainError]
+
+pub(all) struct CalibrationResult {
+  curve : @curve.DiscountCurve
+  point_count : Int
+  maximum_error : Double
+} derive(@debug.Debug)
+
+// Type aliases
+
+// Traits

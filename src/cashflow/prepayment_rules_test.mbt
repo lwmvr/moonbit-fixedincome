@@ -1,10 +1,12 @@
 ///|
 test "percentage prepayment cannot exceed outstanding balance" {
   let rule = PrepaymentRule::percentage(0.25).unwrap()
-  assert_true(@types.Tolerance::new(0.0000001).is_close(
-    rule.amount(1000.0).unwrap(),
-    250.0,
-  ))
+  assert_true(
+    @types.Tolerance::new(0.0000001).is_close(
+      rule.amount(1000.0).unwrap(),
+      250.0,
+    ),
+  )
 }
 
 ///|

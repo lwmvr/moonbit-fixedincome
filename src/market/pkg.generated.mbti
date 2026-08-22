@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/market"
+
+import {
+  "lwmvr/moonbit-fixedincome/src/curve",
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn quote_average_factor(Array[MarketQuote], @types.Date) -> Result[Double, @types.DomainError]
+
+pub fn quote_maturities(Array[MarketQuote]) -> Array[@types.Date]
+
+pub fn quote_names(Array[MarketQuote]) -> Array[String]
+
+pub fn quote_spread(MarketQuote, MarketQuote, @types.Date) -> Result[Double, @types.DomainError]
+
+pub fn shifted_quote(MarketQuote, Double) -> Result[MarketQuote, @types.DomainError]
+
+// Errors
+
+// Types and methods
+pub(all) struct MarketQuote {
+  name : String
+  quote : @curve.CurveQuote
+} derive(@debug.Debug)
+pub fn MarketQuote::discount_factor(Self, @types.Date) -> Result[Double, @types.DomainError]
+pub fn MarketQuote::maturity(Self) -> @types.Date
+pub fn MarketQuote::name(Self) -> String
+pub fn MarketQuote::new(String, @curve.CurveQuote) -> Result[Self, @types.DomainError]
+
+pub(all) struct QuoteBatch {
+  quotes : Array[MarketQuote]
+} derive(@debug.Debug)
+pub fn QuoteBatch::count(Self) -> Int
+pub fn QuoteBatch::discount_curve(Self, @types.Date) -> Result[@curve.DiscountCurve, @types.DomainError]
+pub fn QuoteBatch::minimum_factor(Self, @types.Date) -> Result[Double, @types.DomainError]
+pub fn QuoteBatch::new(Array[MarketQuote]) -> Result[Self, @types.DomainError]
+pub fn QuoteBatch::quotes(Self) -> Array[MarketQuote]
+pub fn QuoteBatch::reference_date(Self) -> @types.Date
+
+// Type aliases
+
+// Traits

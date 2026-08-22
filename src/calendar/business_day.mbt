@@ -28,7 +28,9 @@ pub fn HolidayCalendar::add_holiday(
   holiday : @types.Date,
 ) -> HolidayCalendar {
   let holidays = self.holidays.copy()
-  if !self.is_holiday(holiday) { holidays.push(holiday) }
+  if !self.is_holiday(holiday) {
+    holidays.push(holiday)
+  }
   HolidayCalendar::new(holidays)
 }
 

@@ -10,6 +10,6 @@ This is a recorded local measurement, not a promise for another machine.
 - Instruments: 12
 - Generated cash flows: 57
 - Present value: `28310.35128714016`
-- Elapsed wall-clock time: `488.977 ms`
+- Elapsed wall-clock time: `183.869 ms`
 
 Re-run the command after toolchain or workload changes; do not compare timings without recording the same metadata.

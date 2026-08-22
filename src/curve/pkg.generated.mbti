@@ -7,15 +7,80 @@ import {
 }
 
 // Values
+pub fn bootstrap_average_rate(Array[BootstrapNode]) -> Double
+
+pub fn bootstrap_discount_factors(Array[BootstrapNode]) -> Array[Double]
+
+pub fn bootstrap_nodes(@types.Date, Array[CurveQuote]) -> Result[Array[BootstrapNode], @types.DomainError]
+
 pub fn bootstrap_simple_rates(@types.Date, Array[SimpleRateQuote]) -> Result[PiecewiseCurve, @types.DomainError]
+
+pub fn bootstrap_zero_rates(Array[BootstrapNode]) -> Array[Double]
+
+pub fn curve_node_years(@types.Date, (@types.Date, Double)) -> Double
+
+pub fn diagnose_curve(PiecewiseCurve) -> CurveDiagnostics
+
+pub fn discount_factors(DiscountCurve, Array[@types.Date]) -> Result[Array[Double], @types.DomainError]
+
+pub fn factor_at_node(PiecewiseCurve, Int) -> Result[Double, @types.DomainError]
+
+pub fn factor_span(PiecewiseCurve) -> Double
+
+pub fn forward_cash_flow_value(Double, DiscountCurve, @types.Date, @types.Date) -> Result[Double, @types.DomainError]
+
+pub fn forward_rate(DiscountCurve, @types.Date, @types.Date) -> Result[Double, @types.DomainError]
 
 pub fn is_non_increasing(Array[(@types.Date, Double)]) -> Bool
 
+pub fn node_dates(PiecewiseCurve) -> Array[@types.Date]
+
 pub fn simple_rate_discount_factor(@types.Date, @types.Date, Double) -> Result[Double, @types.DomainError]
+
+pub fn validate_curve_nodes(@types.Date, Array[(@types.Date, Double)]) -> Result[Int, @types.DomainError]
+
+pub fn zero_rate(DiscountCurve, @types.Date) -> Result[Double, @types.DomainError]
 
 // Errors
 
 // Types and methods
+pub(all) struct BootstrapNode {
+  maturity : @types.Date
+  discount_factor : Double
+  zero_rate : Double
+} derive(@debug.Debug)
+
+pub(all) struct CurveDiagnostics {
+  node_count : Int
+  first_factor : Double
+  last_factor : Double
+  minimum_factor : Double
+  maximum_factor : Double
+  monotone : Bool
+} derive(@debug.Debug)
+
+pub(all) struct CurveGrid {
+  dates : Array[@types.Date]
+  factors : Array[Double]
+} derive(@debug.Debug)
+pub fn CurveGrid::date(Self, Int) -> Result[@types.Date, @types.DomainError]
+pub fn CurveGrid::factor(Self, Int) -> Result[Double, @types.DomainError]
+pub fn CurveGrid::interpolate(Self, @types.Date) -> Result[Double, @types.DomainError]
+pub fn CurveGrid::len(Self) -> Int
+pub fn CurveGrid::maximum(Self) -> Double
+pub fn CurveGrid::minimum(Self) -> Double
+pub fn CurveGrid::new(Array[@types.Date], Array[Double]) -> Result[Self, @types.DomainError]
+pub fn CurveGrid::span(Self) -> Double
+
+pub(all) struct CurveQuote {
+  maturity : @types.Date
+  kind : QuoteKind
+} derive(@debug.Debug)
+pub fn CurveQuote::discount_factor(Self, @types.Date) -> Result[Double, @types.DomainError]
+pub fn CurveQuote::from_discount_factor(@types.Date, Double) -> Result[Self, @types.DomainError]
+pub fn CurveQuote::maturity(Self) -> @types.Date
+pub fn CurveQuote::simple_rate(@types.Date, Double) -> Result[Self, @types.DomainError]
+
 pub(all) enum DiscountCurve {
   Flat(FlatCurve)
   Piecewise(PiecewiseCurve)
@@ -33,12 +98,26 @@ pub(all) struct FlatCurve {
 pub fn FlatCurve::discount_factor(Self, @types.Date) -> Result[Double, @types.DomainError]
 pub fn FlatCurve::new(@types.Date, Double) -> Result[Self, @types.DomainError]
 
+pub(all) struct KeyRateShift {
+  node_index : Int
+  shift : Double
+} derive(@debug.Debug)
+pub fn KeyRateShift::apply(Self, Array[Double]) -> Array[Double]
+pub fn KeyRateShift::new(Int, Double) -> Result[Self, @types.DomainError]
+pub fn KeyRateShift::node_index(Self) -> Int
+pub fn KeyRateShift::shift(Self) -> Double
+
 pub(all) struct PiecewiseCurve {
   reference_date : @types.Date
   nodes : Array[(@types.Date, Double)]
 } derive(@debug.Debug)
 pub fn PiecewiseCurve::discount_factor(Self, @types.Date) -> Result[Double, @types.DomainError]
 pub fn PiecewiseCurve::new(@types.Date, Array[(@types.Date, Double)]) -> Result[Self, @types.DomainError]
+
+pub(all) enum QuoteKind {
+  SimpleRate(Double)
+  DiscountFactor(Double)
+} derive(@debug.Debug)
 
 pub(all) struct SimpleRateQuote {
   maturity : @types.Date

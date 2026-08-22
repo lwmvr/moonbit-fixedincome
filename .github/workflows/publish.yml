@@ -26,6 +26,8 @@ jobs:
           moon check --target all --deny-warn
           moon test --target all --deny-warn
           moon fmt --check
+          moon run cmd/fixedincome
+          moon run cmd/benchmark
           moon info
           pwsh -NoProfile -File .github/normalize-generated.ps1
           git diff --exit-code

@@ -1,0 +1,52 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/analytics"
+
+import {
+  "lwmvr/moonbit-fixedincome/src/cashflow",
+  "lwmvr/moonbit-fixedincome/src/curve",
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn build_projection(Array[@cashflow.CashFlow], @curve.DiscountCurve) -> Result[Projection, @types.DomainError]
+
+pub fn risk_snapshot(Array[@cashflow.CashFlow], @types.Date, Double, @curve.DiscountCurve, Array[Double]) -> Result[RiskSnapshot, @types.DomainError]
+
+// Errors
+
+// Types and methods
+pub(all) struct Projection {
+  points : Array[ProjectionPoint]
+  total_cash_flow : Double
+  total_present_value : Double
+} derive(@debug.Debug)
+pub fn Projection::cash_flow_total(Self) -> Double
+pub fn Projection::point_at(Self, @types.Date) -> ProjectionPoint?
+pub fn Projection::points(Self) -> Array[ProjectionPoint]
+pub fn Projection::present_value(Self) -> Double
+
+pub(all) struct ProjectionPoint {
+  date : @types.Date
+  cash_flow_total : Double
+  present_value : Double
+  cumulative_cash_flow : Double
+} derive(@debug.Debug)
+pub fn ProjectionPoint::date(Self) -> @types.Date
+
+pub(all) struct RiskSnapshot {
+  market_value : Double
+  duration : Double
+  convexity : Double
+  dv01 : Double
+  key_rate_count : Int
+} derive(@debug.Debug)
+pub fn RiskSnapshot::convexity(Self) -> Double
+pub fn RiskSnapshot::duration(Self) -> Double
+pub fn RiskSnapshot::dv01(Self) -> Double
+pub fn RiskSnapshot::key_rate_count(Self) -> Int
+pub fn RiskSnapshot::market_value(Self) -> Double
+
+// Type aliases
+
+// Traits

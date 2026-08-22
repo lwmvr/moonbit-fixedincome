@@ -21,20 +21,22 @@ pub fn FloatingRateNote::cash_flows_with_rule(
       let flows = []
       for index in 0..<periods.length() {
         let period = periods[index]
-        match rule.coupon_amount(
-          reference_rates[index],
-          self.notional,
-          period.year_fraction,
-        ) {
+        match
+          rule.coupon_amount(
+            reference_rates[index],
+            self.notional,
+            period.year_fraction,
+          ) {
           Err(error) => return Err(error)
-          Ok(amount) => flows.push(
-            @cashflow.CashFlow::new(
-              period.payment_date,
-              amount,
-              @cashflow.Interest,
-              "floating reset coupon",
-            ).unwrap(),
-          )
+          Ok(amount) =>
+            flows.push(
+              @cashflow.CashFlow::new(
+                period.payment_date,
+                amount,
+                @cashflow.Interest,
+                "floating reset coupon",
+              ).unwrap(),
+            )
         }
       }
       let last = periods[periods.length() - 1]

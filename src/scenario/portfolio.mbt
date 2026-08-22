@@ -12,7 +12,7 @@ pub fn PortfolioPosition::new(
   quantity : Double,
   cash_flows : Array[@cashflow.CashFlow],
 ) -> PortfolioPosition {
-  { label, quantity, cash_flows, }
+  { label, quantity, cash_flows }
 }
 
 ///|

@@ -41,7 +41,11 @@ pub fn PiecewiseCurve::discount_factor(
       } else {
         self.nodes[index - 1].0
       }
-      let previous_factor = if index == 0 { 1.0 } else { self.nodes[index - 1].1 }
+      let previous_factor = if index == 0 {
+        1.0
+      } else {
+        self.nodes[index - 1].1
+      }
       let total = previous_date.days_until(node.0).to_double()
       let elapsed = previous_date.days_until(date).to_double()
       return Ok(previous_factor + (node.1 - previous_factor) * elapsed / total)

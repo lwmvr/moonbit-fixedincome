@@ -7,7 +7,35 @@ import {
 }
 
 // Values
+pub fn business_dates_in_month(HolidayCalendar, Int, Int) -> Result[Array[@types.Date], @types.DomainError]
+
+pub fn business_day_sequence(HolidayCalendar, @types.Date, Int) -> Result[Array[@types.Date], @types.DomainError]
+
+pub fn business_days_between(HolidayCalendar, @types.Date, @types.Date) -> Int
+
+pub fn dates_in_month(Int, Int) -> Result[Array[@types.Date], @types.DomainError]
+
+pub fn days_in_year(@types.Date) -> Int
+
+pub fn days_to_year_end(@types.Date) -> Int
+
+pub fn first_business_day(HolidayCalendar, Int, Int) -> Result[@types.Date, @types.DomainError]
+
 pub fn generate_schedule(@types.Date, @types.Date, Frequency, DayCount, HolidayCalendar, BusinessDayConvention) -> Result[Array[SchedulePeriod], @types.DomainError]
+
+pub fn is_month_end(@types.Date) -> Bool
+
+pub fn is_quarter_end(@types.Date) -> Bool
+
+pub fn is_year_end(@types.Date) -> Bool
+
+pub fn last_business_day(HolidayCalendar, Int, Int) -> Result[@types.Date, @types.DomainError]
+
+pub fn month_end(@types.Date) -> @types.Date
+
+pub fn quarter_end(@types.Date) -> @types.Date
+
+pub fn shift_business_days(HolidayCalendar, @types.Date, Int) -> @types.Date
 
 pub fn year_fraction(@types.Date, @types.Date, DayCount) -> Double
 
@@ -41,11 +69,14 @@ pub(all) enum Frequency {
 pub struct HolidayCalendar {
   holidays : Array[@types.Date]
 } derive(@debug.Debug)
+pub fn HolidayCalendar::add_holiday(Self, @types.Date) -> Self
 pub fn HolidayCalendar::adjust(Self, @types.Date, BusinessDayConvention) -> Result[@types.Date, @types.DomainError]
 pub fn HolidayCalendar::empty() -> Self
+pub fn HolidayCalendar::holidays_count(Self) -> Int
 pub fn HolidayCalendar::is_business_day(Self, @types.Date) -> Bool
 pub fn HolidayCalendar::is_holiday(Self, @types.Date) -> Bool
 pub fn HolidayCalendar::new(Array[@types.Date]) -> Self
+pub fn HolidayCalendar::next_business_day(Self, @types.Date) -> @types.Date
 
 pub(all) struct SchedulePeriod {
   start : @types.Date

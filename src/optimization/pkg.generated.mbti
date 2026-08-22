@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/optimization"
+
+import {
+  "lwmvr/moonbit-fixedincome/src/cashflow",
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn match_cash_flows(Array[@cashflow.CashFlow], Array[MatchingTarget]) -> Result[Array[MatchingAllocation], @types.DomainError]
+
+pub fn matching_coverage(Array[MatchingAllocation]) -> Double
+
+pub fn matching_is_complete(Array[MatchingAllocation]) -> Bool
+
+pub fn matching_residual(Array[MatchingAllocation]) -> Double
+
+// Errors
+
+// Types and methods
+pub(all) struct MatchingAllocation {
+  date : @types.Date
+  available : Double
+  allocated : Double
+  residual : Double
+} derive(@debug.Debug)
+
+pub(all) struct MatchingTarget {
+  date : @types.Date
+  amount : Double
+} derive(@debug.Debug)
+pub fn MatchingTarget::new(@types.Date, Double) -> Result[Self, @types.DomainError]
+
+// Type aliases
+
+// Traits

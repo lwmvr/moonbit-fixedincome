@@ -9,31 +9,94 @@ import {
 }
 
 // Values
+pub fn has_loss_breach(StressSummary) -> Bool
+
+pub fn loss_budget_remaining(StressSummary, Double) -> Result[Double, @types.DomainError]
+
+pub fn portfolio_contributions(Array[PortfolioPosition], @curve.DiscountCurve) -> Result[Array[Contribution], @types.DomainError]
+
 pub fn portfolio_present_value(Array[PortfolioPosition], @curve.DiscountCurve) -> Result[PortfolioValue, @types.DomainError]
+
+pub fn rank_stress_results(Array[StressResult]) -> Array[StressResult]
+
+pub fn scenario_value_range(Array[StressResult]) -> Result[(Double, Double), @types.DomainError]
+
+pub fn stress_change_total(Array[StressResult]) -> Double
 
 pub fn stress_flat_curve(Array[@cashflow.CashFlow], @curve.FlatCurve, Double) -> Result[StressResult, @types.DomainError]
 
 pub fn stress_flat_curve_matrix(Array[@cashflow.CashFlow], @curve.FlatCurve, Array[Double]) -> Result[Array[StressResult], @types.DomainError]
 
+pub fn stress_with_limit(Array[StressResult], Double) -> Result[Array[StressResult], @types.DomainError]
+
+pub fn summarize_stress(Array[StressResult], Double) -> Result[StressSummary, @types.DomainError]
+
 // Errors
 
 // Types and methods
+pub(all) struct Contribution {
+  label : String
+  value : Double
+  share : Double
+} derive(@debug.Debug)
+
 pub(all) struct PortfolioPosition {
   label : String
   quantity : Double
   cash_flows : Array[@cashflow.CashFlow]
 } derive(@debug.Debug)
+pub fn PortfolioPosition::new(String, Double, Array[@cashflow.CashFlow]) -> Self
 
 pub(all) struct PortfolioValue {
   value : Double
   position_count : Int
 } derive(@debug.Debug)
 
+pub(all) struct ReportRow {
+  name : String
+  value : Double
+  change : Double
+} derive(@debug.Debug)
+pub fn ReportRow::new(String, Double, Double) -> Self
+
+pub(all) struct ScenarioOutcome {
+  label : String
+  probability : Double
+  value : Double
+} derive(@debug.Debug)
+pub fn ScenarioOutcome::label(Self) -> String
+pub fn ScenarioOutcome::new(String, Double, Double) -> Self
+
+pub(all) struct ScenarioReport {
+  rows : Array[ReportRow]
+} derive(@debug.Debug)
+pub fn ScenarioReport::new(Array[ReportRow]) -> Result[Self, @types.DomainError]
+pub fn ScenarioReport::rows(Self) -> Array[ReportRow]
+pub fn ScenarioReport::total_change(Self) -> Double
+
+pub(all) struct ScenarioTree {
+  outcomes : Array[ScenarioOutcome]
+} derive(@debug.Debug)
+pub fn ScenarioTree::best_value(Self) -> Double
+pub fn ScenarioTree::expected_value(Self) -> Double
+pub fn ScenarioTree::new(Array[ScenarioOutcome]) -> Result[Self, @types.DomainError]
+pub fn ScenarioTree::outcome_count(Self) -> Int
+pub fn ScenarioTree::worst_value(Self) -> Double
+
 pub(all) struct StressResult {
   base_value : Double
   shocked_value : Double
   absolute_change : Double
   relative_change : Double
+} derive(@debug.Debug)
+pub fn StressResult::new(Double, Double) -> Self
+
+pub(all) struct StressSummary {
+  count : Int
+  worst_change : Double
+  best_change : Double
+  average_change : Double
+  breach_count : Int
 } derive(@debug.Debug)
 
 // Type aliases

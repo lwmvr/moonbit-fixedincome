@@ -1,0 +1,40 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lwmvr/moonbit-fixedincome/src/ledger"
+
+import {
+  "lwmvr/moonbit-fixedincome/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct CashLedger {
+  entries : Array[LedgerEntry]
+  opening_balance : Double
+} derive(@debug.Debug)
+pub fn CashLedger::balance_at(Self, @types.Date) -> Double
+pub fn CashLedger::between(Self, @types.Date, @types.Date) -> Array[LedgerEntry]
+pub fn CashLedger::category_total(Self, String) -> Double
+pub fn CashLedger::closing_balance(Self) -> Double
+pub fn CashLedger::entries(Self) -> Array[LedgerEntry]
+pub fn CashLedger::is_sorted(Self) -> Bool
+pub fn CashLedger::new(Double) -> Result[Self, @types.DomainError]
+pub fn CashLedger::record(Self, LedgerEntry) -> Result[Self, @types.DomainError]
+
+pub(all) struct LedgerEntry {
+  date : @types.Date
+  amount : Double
+  category : String
+  description : String
+} derive(@debug.Debug)
+pub fn LedgerEntry::amount(Self) -> Double
+pub fn LedgerEntry::category(Self) -> String
+pub fn LedgerEntry::date(Self) -> @types.Date
+pub fn LedgerEntry::new(@types.Date, Double, String, String) -> Result[Self, @types.DomainError]
+
+// Type aliases
+
+// Traits

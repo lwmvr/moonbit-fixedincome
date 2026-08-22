@@ -16,16 +16,24 @@ pub fn ExerciseEvent::put(date : @types.Date, price : Double) -> ExerciseEvent {
 
 ///|
 pub fn ExerciseEvent::date(self : ExerciseEvent) -> @types.Date {
-  match self { Call(date, _) => date; Put(date, _) => date }
+  match self {
+    Call(date, _) => date
+    Put(date, _) => date
+  }
 }
 
 ///|
 pub fn ExerciseEvent::price(self : ExerciseEvent) -> Double {
-  match self { Call(_, price) => price; Put(_, price) => price }
+  match self {
+    Call(_, price) => price
+    Put(_, price) => price
+  }
 }
 
 ///|
-pub(all) struct ExerciseSchedule { events : Array[ExerciseEvent] } derive(@debug.Debug)
+pub(all) struct ExerciseSchedule {
+  events : Array[ExerciseEvent]
+} derive(@debug.Debug)
 
 ///|
 pub fn ExerciseSchedule::new(
@@ -44,7 +52,9 @@ pub fn ExerciseSchedule::new(
 }
 
 ///|
-pub fn ExerciseSchedule::events(self : ExerciseSchedule) -> Array[ExerciseEvent] {
+pub fn ExerciseSchedule::events(
+  self : ExerciseSchedule,
+) -> Array[ExerciseEvent] {
   self.events
 }
 
@@ -54,7 +64,9 @@ pub fn ExerciseSchedule::first_after(
   settlement : @types.Date,
 ) -> ExerciseEvent? {
   for event in self.events {
-    if event.date() > settlement { return Some(event) }
+    if event.date() > settlement {
+      return Some(event)
+    }
   }
   None
 }
