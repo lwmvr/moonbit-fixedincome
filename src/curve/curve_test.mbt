@@ -18,6 +18,18 @@ test "piecewise curve interpolates discount factors" {
 }
 
 ///|
+test "piecewise curve interpolates from the reference date before first node" {
+  let reference = @types.Date::new(2025, 1, 1).unwrap()
+  let middle = @types.Date::new(2025, 4, 1).unwrap()
+  let curve = PiecewiseCurve::new(reference, [
+    (@types.Date::new(2025, 7, 1).unwrap(), 0.98),
+    (@types.Date::new(2026, 1, 1).unwrap(), 0.95),
+  ]).unwrap()
+  let factor = curve.discount_factor(middle).unwrap()
+  assert_true(factor < 1.0 && factor > 0.97)
+}
+
+///|
 fn assert_true(value : Bool) -> Unit raise Error {
   assert_eq(value, true)
 }

@@ -36,10 +36,15 @@ pub fn PiecewiseCurve::discount_factor(
       return Ok(node.1)
     }
     if date < node.0 {
-      let previous = self.nodes[index - 1]
-      let total = previous.0.days_until(node.0).to_double()
-      let elapsed = previous.0.days_until(date).to_double()
-      return Ok(previous.1 + (node.1 - previous.1) * elapsed / total)
+      let previous_date = if index == 0 {
+        self.reference_date
+      } else {
+        self.nodes[index - 1].0
+      }
+      let previous_factor = if index == 0 { 1.0 } else { self.nodes[index - 1].1 }
+      let total = previous_date.days_until(node.0).to_double()
+      let elapsed = previous_date.days_until(date).to_double()
+      return Ok(previous_factor + (node.1 - previous_factor) * elapsed / total)
     }
   }
   Err(@types.InvalidSchedule)
