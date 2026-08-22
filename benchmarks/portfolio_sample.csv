@@ -1,0 +1,13 @@
+instrument_id,instrument_type,issue_date,maturity_date,notional,coupon_percent
+B001,fixed_rate_bond,2025-01-02,2026-01-02,1000,3.50
+B002,fixed_rate_bond,2025-01-02,2027-01-02,1250,3.55
+B003,fixed_rate_bond,2025-01-02,2028-07-02,1500,3.60
+B004,fixed_rate_bond,2025-01-02,2030-01-02,1750,3.65
+B005,fixed_rate_bond,2025-01-02,2031-07-02,2000,3.70
+B006,fixed_rate_bond,2025-01-02,2026-01-02,2250,3.75
+B007,fixed_rate_bond,2025-01-02,2027-01-02,2500,3.80
+B008,fixed_rate_bond,2025-01-02,2028-07-02,2750,3.85
+B009,fixed_rate_bond,2025-01-02,2030-01-02,3000,3.90
+B010,fixed_rate_bond,2025-01-02,2031-07-02,3250,3.95
+B011,fixed_rate_bond,2025-01-02,2026-01-02,3500,4.00
+B012,fixed_rate_bond,2025-01-02,2027-01-02,3750,4.05

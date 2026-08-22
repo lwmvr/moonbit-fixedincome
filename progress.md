@@ -36,3 +36,4 @@
 - 任务 4 完成：新增 `InstrumentLifecycle`、`ExerciseEvent/ExerciseSchedule` 和按期间重置值投影的浮息票据 API；先观察到缺失 API 红灯，修正一处基于 Actual/365F 期间的票息期望后通过 instrument 11/11 及全目标 check/test。
 - 任务 5 完成：新增曲线报价转换、曲线节点校验、关键期限因子扰动、DV01、现金流匹配和并行情景归因；新增回归测试并修复分段曲线参考日到首节点的越界问题。curve 10/10、pricing 9/9 及全目标 check/test 通过。
 - 任务 6 完成：新增概率守恒情景树、组合价值贡献分解、组合位置构造器和稳定情景报告；scenario 10/10 及全目标 check/test 通过。
+- 任务 7 完成：新增公开曲线/组合夹具、`src/bench` 可测试 benchmark API、CLI、边界检查脚本和实测结果；boundary check 通过，实测为 12 个工具、57 条现金流、现值 `28310.35128714016`、耗时 `488.977 ms`。有效源码统计为 2639 行，仍需继续扩展后才能满足 8000 行目标。
