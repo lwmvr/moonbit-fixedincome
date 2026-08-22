@@ -23,3 +23,9 @@
 - 当前本地提交数为 17；因 gh 活动账号核验为 `lwmvr`，已在未推送的本地历史中统一提交作者为 `lwmvr <lwmvr@users.noreply.github.com>`，无 `Co-authored-by`。
 - 已使用活动 gh 账号 `lwmvr` 创建并推送 GitHub `main`，GitHub Actions 三平台全绿；已使用 GitLink 账号 `lwmvr` 创建并推送 `master`，远程统计为 17 个提交、唯一作者 100%。
 - `moon publish --dry-run` 的本地打包、解包和 `moon check` 均通过；向 `https://mooncakes.io/api/v0/publish` 发起检查时环境通道关闭，因此未把未完成的 MoonCakes 发布标记为成功。
+
+## 2026-08-22
+
+- 重新核对当前仓库与验收目标：当前实现仍约 2k 级别，不能把申报书中的历史数字或生成文件当作本轮源码规模证据。
+- 确认本轮不修改 `docs/osc2026-application.md`，不处理 GitLink；目标范围转为 GitHub 主仓库、MoonCakes 发布和工程质量补齐。
+- 发现 README.md 仅为入口短文，需整理为成熟开源项目首页，并清除任何不适合作为公开项目文档的内部验收措辞。
