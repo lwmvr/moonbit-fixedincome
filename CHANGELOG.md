@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Refined the public repository surface by removing internal planning and audit artifacts.
+- Kept the reusable fixed-income APIs, examples, benchmark fixtures, tests, and CI release gates unchanged.
+
 ## 0.2.0
 
 - Added validated market quotes, compounding, cash-flow books, forecasts, ledgers, and waterfalls.
